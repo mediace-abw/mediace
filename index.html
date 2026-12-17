@@ -3245,5 +3245,12 @@ refreshSessionIfNeeded().then(function(ok){
   render(true);
 });
 </script>
+<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}</style>
+<script>
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('copy',function(e){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault()});
+document.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','x','s','p','u'].includes(k)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault();if(k==='printscreen'){navigator.clipboard&&navigator.clipboard.writeText('');}});
+document.addEventListener('dragstart',function(e){e.preventDefault()});
+</script>
 </body>
 </html>
