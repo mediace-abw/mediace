@@ -95,6 +95,7 @@ img{max-width:100%}
   .bottomnav{display:none}
   .topbar{padding:12px 28px}
   .topbar .brand{display:none}
+  .topbar .pricebtn{display:none}
   .content{padding:28px 28px 60px}
   .footer{padding:0 28px 50px}
 }
@@ -337,7 +338,7 @@ label.field{display:block;font-weight:800;font-size:13.5px;margin:0 0 7px}
 @keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
 .sheet h2{margin:0 0 8px;font-size:23px}
 .sheet .close{float:right}
-.qrimg{display:block;width:min(300px,80vw);margin:16px auto 6px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
+.qrimg{display:block;width:min(220px,68vw);margin:14px auto 6px;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
 .qrcaption{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 4px}
 .spinner{width:34px;height:34px;border-radius:50%;border:4px solid var(--surface2);border-top-color:var(--teal);margin:0 auto 14px;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -409,7 +410,40 @@ textarea.csvpaste{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12
 .relrow:last-child{border-bottom:0}
 .relrow .ver{flex:none;width:74px}
 .relrow p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px}
-@media print{.bottomnav,.sidebar,.topbar{display:none}.content{padding:0}}
+/* ---------- v1.6.0 conversion / clarity polish ---------- */
+.paybenefits{display:grid;gap:9px;margin:17px 0 4px;padding:0;list-style:none}
+@media(min-width:560px){.paybenefits{grid-template-columns:1fr 1fr}}
+.paybenefits li{display:flex;gap:9px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;line-height:1.45;font-size:14px;font-weight:700}
+.paybenefits svg{flex:none;color:var(--teal);margin-top:1px}
+.paytrust{display:grid;gap:8px;margin-top:14px}
+.paytrust div{display:flex;gap:9px;align-items:flex-start;line-height:1.55;font-size:14px;color:var(--muted)}
+.paytrust svg{flex:none;color:var(--green);margin-top:2px}
+.paytrust b{color:var(--ink)}
+.copyrow{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0 2px}
+.accountfirst{display:flex;gap:13px;align-items:flex-start;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);border-radius:15px;padding:15px;margin-top:17px;line-height:1.55}
+.accountfirst svg{flex:none;color:var(--amber);margin-top:2px}
+.comingsoon{margin-top:12px;border:1.5px dashed var(--line);border-radius:16px;background:var(--surface);padding:2px 16px}
+.comingsoon summary{cursor:pointer;font-weight:800;color:var(--muted);padding:14px 0;min-height:48px}
+.comingsoon p{margin:0 0 15px;color:var(--muted);line-height:1.65;font-size:14px}
+.comingsoon .soonlist{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}
+.soonlist span{font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 10px;background:var(--surface2);color:var(--muted)}
+.installbanner{display:flex;gap:15px;align-items:flex-start;flex-wrap:wrap;padding:18px;margin-top:16px;border-color:color-mix(in srgb,var(--teal) 38%,transparent);background:linear-gradient(145deg,var(--surface),var(--surface2))}
+.installbanner .iicon{width:50px;height:50px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--teal-bright),var(--blue))}
+.installbanner h3{margin:0 0 5px;font-size:17px}
+.installbanner p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.examform label.field{margin:0 0 9px}
+.examchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.examchips:last-child{margin-bottom:0}
+.examchips .chip{flex:1 1 118px;min-height:44px;padding:10px 12px;line-height:1.25}
+.examchips.countchips .chip{flex-basis:104px}
+.skeletonwrap{display:grid;gap:12px}
+.skeletoncard{padding:20px}
+.skeletoncard .skel{margin-bottom:12px}
+.skeletoncard .skel:last-child{margin-bottom:0}
+.herostats .skel{background:linear-gradient(100deg,rgba(255,255,255,.18) 40%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.18) 60%);background-size:200% 100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+@media print{body{display:none!important}}
 </style>
 </head>
 <body>
@@ -440,13 +474,13 @@ var YEARS = [
 ];
 /* UHS modular curriculum (C2K23): the modules inside each block. */
 var BLOCK_MODULES = {
-  "Block 1":"Foundation-I + Hematopoetic & Lymphatic",
+  "Block 1":"Foundation-I + Hematopoietic & Lymphatic",
   "Block 2":"Musculoskeletal & Locomotion-I",
   "Block 3":"Cardiovascular-I + Respiratory-I",
   "Block 4":"GIT & Nutrition-I + Renal-I",
   "Block 5":"Endocrinology & Reproduction-I + Head & Neck / Special Senses",
   "Block 6":"Neurosciences-I + Inflammation",
-  "Block 7":"Foundation-II & EBM, General & Clinical Pharmacology, Hematopoetic / Immunity & Transplant, Forensic Medicine & Toxicology-I",
+  "Block 7":"Foundation-II & EBM, General & Clinical Pharmacology, Hematopoietic / Immunity & Transplant, Forensic Medicine & Toxicology-I",
   "Block 8":"Neoplasia, Infectious Diseases, Musculoskeletal & Locomotion-II, Forensic Medicine & Toxicology-II",
   "Block 9":"Cardiovascular-II, Respiratory-II, Community Medicine & Family Health-I, Forensic Medicine & Toxicology-III",
   "Block 10":"Community Medicine & Family Health-II, GIT & Nutrition-II, Eye & ENT-I",
@@ -465,7 +499,7 @@ var SUPPORT_EMAIL = "mediace.support@gmail.com";
    status: unknown|checking|yes|no|unavailable */
 var adminAccess = {status:"unknown", error:""};
 var PRICE = "Rs 800";
-var APP_VERSION = "1.5.1";
+var APP_VERSION = "1.6.0";
 var SUPABASE_URL = "https://vaowcgqjwarvdptkzpai.supabase.co";
 var SUPABASE_KEY = "sb_publishable_DVrxsgvxUSsX22EgWlb47w_d4myfwET";
 var QR_IMAGE = "assets/raast-qr-800.png";
@@ -698,7 +732,8 @@ function icon(name,size){
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
-function fmtDate(ts){ if(!ts) return "—"; var d=new Date(ts); return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+function fmtDate(ts){ if(!ts) return "—"; var d=new Date(ts); return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear(); }
+function fmtDateInput(iso){ if(!iso) return ""; var p=String(iso).split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:""; }
 function daysLeft(ts){ return Math.ceil((ts-Date.now())/86400000); }
 
 /* ---------- device state (syncs to the account when signed in) ---------- */
@@ -707,7 +742,7 @@ function defaultState(){
   return { user:null, wrong:[], bookmarks:[], flashcards:[], learned:[],
     progress:{}, sectionProgress:{}, notes:{}, cont:null, lastExam:null,
     theme:null, font:"m", points:0, reports:[],
-    goal:{target:20,date:"",done:0}, streak:{count:0,last:""}, examDate:"" };
+    goal:{target:20,date:"",done:0}, streak:{count:0,last:""}, examDate:"", installDismissed:false };
 }
 var S = defaultState();
 try{
@@ -718,6 +753,7 @@ if(!S.goal) S.goal={target:20,date:"",done:0};
 if(!S.streak) S.streak={count:0,last:""};
 if(typeof S.points!=="number") S.points=0;
 if(!S.reports) S.reports=[];
+if(typeof S.installDismissed!=="boolean") S.installDismissed=false;
 function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function save(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(S)); }catch(e){ toast("This device’s storage is full — try a smaller image."); } }
 
@@ -1308,7 +1344,10 @@ function bankBar(){
 }
 function bankGate(){
   if(bankStatus==="loading")
-    return '<section class="card empty"><div class="spinner"></div><h3>Loading questions…</h3><p>Getting the latest questions for you.</p></section>';
+    return '<div class="skeletonwrap" role="status" aria-label="Loading questions">'+
+      '<section class="card skeletoncard"><div class="skel" style="width:42%;height:24px"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div></section>'+
+      '<section class="card skeletoncard"><div class="skel" style="width:55%;height:22px"></div><div class="skel" style="width:76%"></div><div class="skel" style="width:48%"></div></section>'+
+      '<p class="muted small" style="margin:0;text-align:center;font-weight:800">Loading questions…</p></div>';
   if(bankStatus==="error")
     return '<section class="card empty"><div class="eicon">'+icon("info",28)+'</div><h3>Questions didn’t load</h3><p>'+esc(bankError)+'</p>'+
       '<button class="btn btn-primary" data-act="retry-bank">Try again</button></section>';
@@ -1353,8 +1392,7 @@ function dashboardHtml(){
     '<span class="avatar" style="width:54px;height:54px;border-radius:16px;font-size:21px">'+(greetingName()?esc(greetingName().charAt(0)):icon("pulse",24))+'</span>'+
     '<div style="flex:1;min-width:200px"><p class="muted small" style="margin:0;font-weight:800">'+greet+(greetingName()?",":"")+'</p>'+
     '<h2 style="margin:2px 0 4px;font-size:22px">'+(greetingName()?esc(greetingName()):"Ready for today’s MCQs?")+'</h2>'+
-    '<span class="pill '+(isSubscribed()?"green":"amber")+'">'+esc(subLabel())+'</span></div>'+
-    '<button class="iconbtn" data-act="notifications" aria-label="Notifications">'+icon("bell",20)+'</button></div>'+
+    '<span class="pill '+(isSubscribed()?"green":"amber")+'">'+esc(subLabel())+'</span></div></div>'+
     '<div class="statgrid" style="margin-top:18px">'+
       '<div class="ministat"><b>'+p.attempted+'</b><span>Attempted</span></div>'+
       '<div class="ministat"><b style="color:var(--green)">'+p.correct+'</b><span>Correct</span></div>'+
@@ -1374,26 +1412,31 @@ function dashboardHtml(){
         '<b>'+icon("calendar",16)+' Exam countdown</b>'+
         '<span class="pill '+(examDays!==null&&examDays<=30?"red":"")+'">'+
         (examDays===null?"Not set":examDays<0?"Date passed":examDays===0?"Exam today — best of luck":plural(examDays,"day")+" left")+'</span></div>'+
-        '<label class="field" for="examDate" style="margin-top:12px">Your exam date</label>'+
-        '<input class="input" id="examDate" type="date" data-change="exam-date" value="'+esc(S.examDate||"")+'">'+
-        '<p class="muted small" style="margin:9px 0 0;line-height:1.55">Add your professional exam date — the countdown stays here so revision stays honest.</p></div>'+
+        '<label class="field" for="examDate" style="margin-top:12px">Your exam date (dd/mm/yyyy)</label>'+
+        '<input class="input" id="examDate" type="text" inputmode="numeric" autocomplete="off" placeholder="31/12/2026" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" data-change="exam-date" value="'+esc(fmtDateInput(S.examDate))+'">'+
+        '<p class="muted small" style="margin:9px 0 0;line-height:1.55">Use day/month/year — for example 31/12/2026. The countdown stays here so revision stays honest.</p></div>'+
     '</div></section>';
   return html;
 }
 function tilesHtml(){
   var repeatedN=tagCount("Repeated");
   var lastAidN=tagCount("Important")+tagCount("Most Important")+repeatedN;
+  var loading=bankStatus==="loading";
+  var unavailable=bankStatus==="error";
+  var bankLabel=loading?"Loading…":unavailable?"Unavailable":null;
   var tiles=[
-    ["system","layers","#0b7f8c","System MCQs","Anatomy by region, physio by system",plural(bankSubjectCount(),"subject")],
-    ["subject","book","#1673c9","Subject MCQs","Pick your year, block, then subject",qCount(BANK_TOTAL)],
-    ["past","note","#6d4fc2","Past Papers","UHS papers, subject by subject",qCount(tagCount("Past Paper"))],
-    ["repeated","flip","#c2417a","Repeated MCQs","The ones UHS keeps asking",repeatedN+" tagged"],
+    ["system","layers","#0b7f8c","System MCQs","Anatomy by region, physio by system",bankLabel||plural(bankSubjectCount(),"subject")],
+    ["subject","book","#1673c9","Subject MCQs","Pick your year, block, then subject",bankLabel||qCount(BANK_TOTAL)],
+    ["past","note","#6d4fc2","Past Papers","UHS papers, subject by subject",bankLabel||qCount(tagCount("Past Paper"))],
+    ["repeated","flip","#c2417a","Repeated MCQs","The ones UHS keeps asking",bankLabel||(repeatedN+" tagged")],
     ["mock","timer","#0f7a55","Mock Tests","One minute per MCQ, full block","10–50 questions"],
     ["flash","layers","#b45309","Flash Cards","Your tough ones, on cards",S.flashcards.length+" in your deck"],
-    ["lastaid","zap","#b91c1c","Last Aid","For the last week before the paper",lastAidN+" high-yield"]
+    ["lastaid","zap","#b91c1c","Last Aid","For the last week before the paper",bankLabel||(lastAidN+" high-yield")]
   ].filter(function(t){
-    /* No empty features: Repeated / Last Aid appear only once their
-       tagged sets exist. Flash Cards stay — students build that deck. */
+    /* No empty features once counts are known: Repeated / Last Aid appear
+       only once their tagged sets exist. Flash Cards stay — students build
+       that deck. While loading, show placeholders rather than false zeroes. */
+    if(loading||unavailable) return true;
     if(t[0]==="repeated") return repeatedN>0;
     if(t[0]==="lastaid") return lastAidN>0;
     return true;
@@ -1419,7 +1462,7 @@ function vLastAid(){
       '<button class="btn btn-primary" data-act="tile" data-tile="past">Practise Past Papers</button></section>';
   }
   html+='<div class="grid grid-3">';
-  groups.forEach(function(g){
+  groups.filter(function(g){return tagCount(g[0])>0;}).forEach(function(g){
     var n=tagCount(g[0]);
     html+='<section class="card pad"><span class="pill '+(g[0]==="Most Important"?"red":g[0]==="Important"?"amber":"")+'">'+g[0]+'</span>'+
       '<h3 style="margin:12px 0 5px">'+qCount(n)+'</h3><p class="muted small" style="margin:0 0 16px;line-height:1.6">'+g[1]+'</p>'+
@@ -1488,6 +1531,25 @@ function openReport(qid){
 }
 
 /* ================= HOME ================= */
+function pricingHtml(){
+  if(isSubscribed()){
+    return '<div class="sectiontitle"><h2>Your access</h2></div><section class="card pad" style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">'+
+      '<span class="ficon" style="width:52px;height:52px;border-radius:16px;background:var(--green-bg);color:var(--green);display:grid;place-items:center">'+icon("award",26)+'</span>'+
+      '<div style="flex:1;min-width:210px"><h3 style="margin:0 0 4px">Full access is on</h3><p class="muted small" style="margin:0">'+esc(subLabel())+'</p></div>'+
+      '<button class="btn btn-primary" data-act="go" data-view="study">Back to studying</button></section>';
+  }
+  return '<div class="sectiontitle"><h2>Pricing</h2></div><section class="pricecard"><div>'+
+    '<span class="pill" style="background:rgba(255,255,255,.16);color:#fff">'+FREE_LIMIT+' free questions per subject</span>'+
+    '<h2 style="margin-top:12px">Less than a photocopied notes set, for a full month.</h2>'+
+    '<p>Try '+FREE_LIMIT+' MCQs in every subject first — explanations included. Pay only if it earns its place in your revision.</p>'+
+    '<ul><li>'+icon("check",17)+' Every MCQ in every subject and block</li>'+
+    '<li>'+icon("check",17)+' Past Paper, Repeated and Most Important sets</li>'+
+    '<li>'+icon("check",17)+' Longer timed mocks — 20, 30 and 50 MCQs</li>'+
+    '<li>'+icon("check",17)+' Review list, bookmarks, flashcards and block notes</li></ul></div>'+
+    '<div><div class="pricebig">'+PRICE+'</div><p style="margin:6px 0 16px">per month · about Rs 27/day · pay by Raast / UBL Pay QR</p>'+
+    '<button class="btn btn-white" data-act="paywall" style="width:100%">'+icon("zap",17)+' Get full access</button>'+
+    '<p class="small" style="margin-top:11px;line-height:1.6">No auto-renewal. Activation is usually the same day and always within 24 hours of your payment email; if we cannot activate you, we refund you.</p></div></section>';
+}
 function vHome(){
   var p=overallProgress();
   var cont=S.cont;
@@ -1501,15 +1563,17 @@ function vHome(){
     '<button class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)" data-act="go" data-view="exam">'+icon("timer",18)+' Sit a mock</button></div>'+
     '<svg class="ecg" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 l14-18 18 34 12-24 8 8 H420 l14-18 18 34 12-24 8 8 H700 l14-18 18 34 12-24 8 8 H980 l14-18 18 34 12-24 8 8 H1200"/></svg>'+
     '<div class="herostats">'+
-      '<div><b>'+(bankStatus==="ready"?BANK_TOTAL:bankStatus==="error"?"—":"…")+'</b><span>MCQs in the bank</span></div>'+
+      '<div><b>'+(bankStatus==="ready"?BANK_TOTAL:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:58px;height:28px" aria-label="Loading"></span>')+'</b><span>MCQs in the bank</span></div>'+
       '<div><b>5</b><span>MBBS years covered</span></div>'+
       '<div><b>'+BANK_BLOCKS+'</b><span>UHS blocks</span></div>'+
-      '<div><b>'+(bankStatus==="ready"?BANK_SUBJECTS:bankStatus==="error"?"—":"…")+'</b><span>Subjects</span></div>'+
+      '<div><b>'+(bankStatus==="ready"?BANK_SUBJECTS:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:44px;height:28px" aria-label="Loading"></span>')+'</b><span>Subjects</span></div>'+
       '<div><b>'+FREE_LIMIT+' free</b><span>MCQs per subject, free</span></div>'+
     '</div></section>';
 
-  html+=dashboardHtml();
-  html+='<div class="grid grid-2" style="margin-top:16px">';
+  var hasActivity=p.attempted>0||S.wrong.length>0||S.bookmarks.length>0||S.flashcards.length>0;
+  if(S.user||hasActivity) html+=dashboardHtml();
+  html+=installBannerHtml();
+  html+='<div class="grid '+(hasActivity?'grid-2':'')+'" style="margin-top:16px">';
   if(cont && contQ){
     html+='<section class="card continuecard"><div class="ring" style="--p:'+(cont.total?Math.round((cont.index+1)/cont.total*100):0)+'"><i>'+(cont.index+1)+'/'+cont.total+'</i></div>'+
       '<div style="flex:1;min-width:190px"><span class="pill">Continue where you left off</span>'+
@@ -1523,31 +1587,32 @@ function vHome(){
       '<p class="muted small" style="margin:0">First '+FREE_LIMIT+' MCQs are free, explanations included. No account needed to start.</p></div>'+
       '<button class="btn btn-primary" data-act="quick-subject" data-year="1st Year" data-block="Block 1" data-subject="Anatomy">'+icon("play",17)+' Start</button></section>';
   }
-  html+='<section class="card continuecard"><div class="ring" style="--p:'+p.accuracy+'"><i>'+(p.attempted?p.accuracy+"%":"—")+'</i></div>'+
+  if(hasActivity) html+='<section class="card continuecard"><div class="ring" style="--p:'+p.accuracy+'"><i>'+(p.attempted?p.accuracy+"%":"—")+'</i></div>'+
     '<div style="flex:1;min-width:190px"><span class="pill '+(S.wrong.length?"red":"green")+'">'+(S.wrong.length?S.wrong.length+" to review":"Progress")+'</span>'+
     '<h3 style="margin:8px 0 3px;font-size:17px">'+(p.attempted?p.correct+" correct of "+p.attempted+" attempted":"No attempts yet")+'</h3>'+
     '<p class="muted small" style="margin:0">'+(p.attempted?"Your accuracy so far, across everything you have attempted.":"Attempt a few MCQs and your subject-wise accuracy shows up here.")+'</p></div>'+
     '<button class="btn btn-soft" data-act="go" data-view="'+(S.wrong.length?"review":"profile")+'">'+(S.wrong.length?"Review wrong":"View progress")+'</button></section>';
   html+='</div>';
 
-  html+=tilesHtml();
   html+='<div class="sectiontitle"><h2>Start with your year</h2><span class="spacer"></span><span class="muted small">UHS block structure</span></div><div class="yeargrid">';
+  var emptyYears=[];
   YEARS.forEach(function(y){
     var ycount=yearCount(y.name);
+    if(bankStatus==="ready"&&!ycount){ emptyYears.push(y); return; }
     html+='<button class="yearcard" data-act="year" data-year="'+y.name+'">'+
       '<span class="yicon" style="background:'+y.color+'">'+icon("book",22)+'</span>'+
       '<h3>'+y.name+'</h3><p>'+y.desc+'</p>'+
-      '<span class="progress"><i style="width:'+(BANK_TOTAL?Math.min(100,ycount/BANK_TOTAL*100):0)+'%"></i></span>'+
-      '<span class="meta"><span class="yblocks">'+y.blocks.join(" · ")+'</span><span class="ycount">'+(bankStatus==="loading"?"Loading…":bankStatus==="error"?"Couldn’t load — retry above":ycount?qCount(ycount):"In preparation")+'</span></span></button>';
+      '<span class="progress"><i style="width:'+(bankStatus==="ready"&&BANK_TOTAL?Math.min(100,ycount/BANK_TOTAL*100):0)+'%"></i></span>'+
+      '<span class="meta"><span class="yblocks">'+y.blocks.join(" · ")+'</span><span class="ycount">'+(bankStatus==="loading"?"Loading…":bankStatus==="error"?"Couldn’t load — retry above":qCount(ycount))+'</span></span></button>';
   });
   html+='</div>';
+  if(emptyYears.length){
+    html+='<details class="comingsoon"><summary>'+emptyYears.map(function(y){return y.name;}).join(" · ")+' — coming soon</summary>'+
+      '<p>'+emptyYears.map(function(y){return '<b style="color:var(--ink)">'+y.name+'</b> ('+y.blocks.join(" · ")+'): '+y.desc+'.';}).join(" ")+' MCQs are being compiled block by block; the open years above are ready now.</p></details>';
+  }
 
-  html+='<div class="sectiontitle"><h2>Programs</h2></div><div class="programrow">'+
-    '<div class="program active"><span class="pill green">Open now</span><h3 style="margin-top:9px">MBBS</h3><p>1st Year to Final Year, Blocks 1–12 and Final Block A/B, exactly as UHS runs them.</p></div>'+
-    '<div class="program"><span class="pill grey">In preparation</span><h3 style="margin-top:9px">DPT</h3><p>Doctor of Physical Therapy MCQs are being compiled from past papers.</p></div>'+
-    '<div class="program"><span class="pill grey">In preparation</span><h3 style="margin-top:9px">Allied Health Sciences</h3><p>MLT, radiography and other allied programs, after the MBBS bank.</p></div>'+
-    '<div class="program"><span class="pill grey">In preparation</span><h3 style="margin-top:9px">MHPE Part 1 &amp; 2</h3><p>Medical education MCQs for MHPE candidates.</p></div>'+
-  '</div>';
+  html+=pricingHtml();
+  html+=tilesHtml();
 
   html+='<div class="sectiontitle"><h2>How students use MediAce</h2></div><div class="featrow">'+
     '<button class="card feat" data-act="go" data-view="study"><span class="ficon" style="background:var(--surface2);color:var(--teal)">'+icon("book",24)+'</span><h3>1. Revise the block, subject by subject</h3><p>Open your block, pick a subject, and work through its MCQs. Filter to Past Paper or Most Important when the paper is close.</p></button>'+
@@ -1555,24 +1620,12 @@ function vHome(){
     '<button class="card feat" data-act="go" data-view="review"><span class="ficon" style="background:var(--red-bg);color:var(--red)">'+icon("review",24)+'</span><h3>3. Clear your Review list</h3><p>Every MCQ you miss lands in Review with the correct answer highlighted. Work through it the night before, and bookmark the stubborn ones as flashcards.</p></button>'+
   '</div>';
 
-  if(!isSubscribed()){
-    html+='<div class="sectiontitle"><h2>Pricing</h2></div><section class="pricecard"><div>'+
-      '<span class="pill" style="background:rgba(255,255,255,.16);color:#fff">'+FREE_LIMIT+' free questions per subject</span>'+
-      '<h2 style="margin-top:12px">Less than a photocopied notes set, for a full month.</h2>'+
-      '<p>Try '+FREE_LIMIT+' MCQs in every subject first — explanations included. Pay only if it earns its place in your revision.</p>'+
-      '<ul><li>'+icon("check",17)+' Every MCQ in every subject and block</li>'+
-      '<li>'+icon("check",17)+' Past Paper, Repeated and Most Important sets</li>'+
-      '<li>'+icon("check",17)+' Longer timed mocks — 20, 30 and 50 MCQs</li>'+
-      '<li>'+icon("check",17)+' Review list, bookmarks, flashcards and block notes</li></ul></div>'+
-      '<div><div class="pricebig">'+PRICE+'</div><p style="margin:6px 0 16px">per month · pay by Raast / UBL Pay QR</p>'+
-      '<button class="btn btn-white" data-act="paywall" style="width:100%">'+icon("zap",17)+' Get full access</button>'+
-      '<p class="small" style="margin-top:11px">We activate your account within 24 hours of your payment email — usually much sooner.</p></div></section>';
-  }else{
-    html+='<div class="sectiontitle"><h2>Your access</h2></div><section class="card pad" style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">'+
-      '<span class="ficon" style="width:52px;height:52px;border-radius:16px;background:var(--green-bg);color:var(--green);display:grid;place-items:center">'+icon("award",26)+'</span>'+
-      '<div style="flex:1;min-width:210px"><h3 style="margin:0 0 4px">Full access is on</h3><p class="muted small" style="margin:0">'+esc(subLabel())+'</p></div>'+
-      '<button class="btn btn-primary" data-act="go" data-view="study">Back to studying</button></section>';
-  }
+  html+='<div class="sectiontitle"><h2>Programs</h2></div>'+
+    '<div class="program active"><span class="pill green">Open now</span><h3 style="margin-top:9px">MBBS</h3><p>1st Year to Final Year, Blocks 1–12 and Final Block A/B, exactly as UHS runs them.</p></div>'+
+    '<details class="comingsoon"><summary>More programs coming soon — DPT · Allied Health Sciences · MHPE Part 1 &amp; 2</summary>'+
+    '<p><b style="color:var(--ink)">DPT</b> MCQs are being compiled from past papers. <b style="color:var(--ink)">Allied Health Sciences</b> (MLT, radiography and related programs) and <b style="color:var(--ink)">MHPE Part 1 &amp; 2</b> follow after the MBBS bank.</p></details>';
+
+  if(!S.user&&!hasActivity) html+=dashboardHtml();
   return html;
 }
 
@@ -1594,11 +1647,18 @@ function vStudy(){
 
   if(study.step==="years"){
     html+='<div class="sectiontitle" style="margin-top:4px"><h2>Choose your year</h2></div><div class="yeargrid">';
+    var emptyStudyYears=[];
     YEARS.forEach(function(y){
+      if(!y.bank){ emptyStudyYears.push(y); return; }
       html+='<button class="yearcard" data-act="year" data-year="'+y.name+'"><span class="yicon" style="background:'+y.color+'">'+icon("book",22)+'</span>'+
-        '<h3>'+y.name+'</h3><p>'+y.desc+'</p><span class="meta"><span class="yblocks">'+y.blocks.join(" · ")+'</span><span class="ycount">'+(bankStatus==="error"?"Unavailable":y.bank?qCount(y.bank):"In preparation")+'</span></span></button>';
+        '<h3>'+y.name+'</h3><p>'+y.desc+'</p><span class="meta"><span class="yblocks">'+y.blocks.join(" · ")+'</span><span class="ycount">'+qCount(y.bank)+'</span></span></button>';
     });
-    return html+'</div>';
+    html+='</div>';
+    if(emptyStudyYears.length){
+      html+='<details class="comingsoon"><summary>'+emptyStudyYears.map(function(y){return y.name;}).join(" · ")+' — coming soon</summary>'+
+        '<p>'+emptyStudyYears.map(function(y){return '<b style="color:var(--ink)">'+y.name+'</b> ('+y.blocks.join(" · ")+'): '+y.desc+'.';}).join(" ")+' These MCQs are being compiled; start with an open year above.</p></details>';
+    }
+    return html;
   }
   var year=YEARS.filter(function(y){return y.name===study.year;})[0];
   html+='<nav class="crumb"><button data-act="study-step" data-step="years">Study</button>'+icon("chevR",15)+
@@ -1606,16 +1666,25 @@ function vStudy(){
       :'<button data-act="study-step" data-step="blocks">'+study.year+'</button>'+icon("chevR",15)+'<span>'+study.block+'</span>')+'</nav>';
 
   if(study.step==="blocks"){
-    html+='<div class="sectiontitle" style="margin-top:0"><h2>'+study.year+' — choose a block</h2></div><div class="blockgrid">';
+    html+='<div class="sectiontitle" style="margin-top:0"><h2>'+study.year+' — choose a block</h2></div>';
+    var emptyBlocks=[];
+    var blockCards="";
     year.blocks.forEach(function(b){
       var n=blockCount(study.year,b), subs=subjectsIn(study.year,b);
-      html+='<button class="card blockcard" data-act="block" data-block="'+b+'">'+
-        '<span class="pill '+(n?"":"grey")+'">'+(n?qCount(n):"In preparation")+'</span>'+
+      if(!n){ emptyBlocks.push(b); return; }
+      blockCards+='<button class="card blockcard" data-act="block" data-block="'+b+'">'+
+        '<span class="pill">'+qCount(n)+'</span>'+
         '<h3 style="margin-top:11px">'+b+'</h3>'+
         (blockModules(b)?'<p style="color:var(--teal);font-weight:700">'+esc(blockModules(b))+'</p>':"")+
-        '<p style="margin-top:5px">'+(n?subs.join(" · "):"This block’s MCQs are still being compiled.")+'</p></button>';
+        '<p style="margin-top:5px">'+subs.join(" · ")+'</p></button>';
     });
-    return html+'</div>';
+    if(blockCards) html+='<div class="blockgrid">'+blockCards+'</div>';
+    else html+='<section class="card empty"><div class="eicon">'+icon("book",28)+'</div><h3>'+study.year+' is coming soon</h3><p>MCQs for '+study.year+' are being compiled block by block. The open years are ready in Study.</p><button class="btn btn-primary" data-act="study-step" data-step="years">Choose an open year</button></section>';
+    if(emptyBlocks.length&&blockCards){
+      html+='<details class="comingsoon"><summary>More blocks coming soon — '+emptyBlocks.join(" · ")+'</summary>'+
+        '<div class="soonlist">'+emptyBlocks.map(function(b){return '<span>'+esc(b)+(blockModules(b)?' · '+esc(blockModules(b)):"")+'</span>';}).join("")+'</div></details>';
+    }
+    return html;
   }
   /* subjects */
   var subs=subjectsIn(study.year,study.block);
@@ -1633,14 +1702,15 @@ function vStudy(){
   subs.forEach(function(sub){
     var total=subjectCount(study.year,study.block,sub,study.tag);
     var prog=S.progress[sub];
+    var completion=prog&&total?Math.min(100,Math.round(Math.min(prog.attempted,total)/total*100)):0;
     html+='<button class="card subjectcard" data-act="subject" data-subject="'+esc(sub)+'">'+
       '<span class="sicon" style="background:'+(SUBJECT_COLORS[sub]||"#0b7f8c")+'">'+esc(sub.charAt(0))+'</span>'+
       '<span class="grow"><h3>'+esc(sub)+'</h3><p>'+
       qCount(total)+
       (study.tag!=="All"?" · "+study.tag:"")+
       (!isSubscribed()&&total>FREE_LIMIT?" · first "+FREE_LIMIT+" free":"")+'</p>'+
-      (prog?'<span class="progress"><i style="width:'+Math.round(prog.correct/Math.max(1,prog.attempted)*100)+'%"></i></span>'+
-        '<p style="margin-top:6px">'+prog.attempted+" attempted · "+Math.round(prog.correct/prog.attempted*100)+"% accuracy</p>":"")+
+      (prog?'<span class="progress" aria-label="'+completion+'% of this set attempted"><i style="width:'+completion+'%"></i></span>'+
+        '<p style="margin-top:6px">'+Math.min(prog.attempted,total)+" of "+qCount(total)+" attempted · "+completion+"% complete · "+Math.round(prog.correct/prog.attempted*100)+"% accuracy</p>":"")+
       '</span>'+icon("chevR",20)+'</button>';
   });
   return html+'</div>';
@@ -1650,17 +1720,23 @@ function vStudySystem(){
   if(!study.sysSubject){
     html+='<div class="sectiontitle" style="margin-top:4px"><h2>Choose a subject</h2>'+
       '<span class="spacer"></span><span class="muted small">UHS modular curriculum</span></div><div class="subjectlist">';
+    var emptySubjects=[];
     orderedSubjects().forEach(function(sub){
       var n=subjectTotal(sub,study.tag);
       var sys=systemsFor(sub);
+      if(!n){ emptySubjects.push(sub); return; }
       html+='<button class="card subjectcard" data-act="sys-subject" data-subject="'+esc(sub)+'">'+
         '<span class="sicon" style="background:'+(SUBJECT_COLORS[sub]||SUBJECT_COLORS[canonSubject(sub)]||"#0b7f8c")+'">'+esc(sub.charAt(0))+'</span>'+
         '<span class="grow"><h3>'+esc(sub)+'</h3><p>'+
-        (sys.length?plural(sys.length,"system"):"")+
-        (n?" · "+qCount(n):" · MCQs in preparation")+
+        (sys.length?plural(sys.length,"system"):"")+" · "+qCount(n)+
         '</p></span>'+icon("chevR",20)+'</button>';
     });
-    return html+'</div><p class="muted small" style="margin-top:14px">Every subject follows the UHS modular curriculum — pick one to practise system by system. Subjects marked “in preparation” open as their MCQs are compiled.</p>';
+    html+='</div>';
+    if(emptySubjects.length){
+      html+='<details class="comingsoon"><summary>More subjects coming soon'+(study.tag!=="All"?' — no '+esc(study.tag)+' MCQs yet':"")+'</summary>'+
+        '<div class="soonlist">'+emptySubjects.map(function(sub){return '<span>'+esc(sub)+'</span>';}).join("")+'</div></details>';
+    }
+    return html+'<p class="muted small" style="margin-top:14px">Every subject follows the UHS modular curriculum — pick one to practise system by system.</p>';
   }
   var sub=study.sysSubject, sections=systemsFor(sub);
   var allN=systemQuestions(sub,"__all__",study.tag).length;
@@ -1669,17 +1745,20 @@ function vStudySystem(){
     '<div class="sectiontitle" style="margin-top:0"><h2>'+esc(sub)+' — systems</h2>'+
     '<span class="spacer"></span><span class="muted small">'+plural(sections.length,"system")+
     (study.tag!=="All"?" · "+esc(study.tag):"")+'</span></div><div class="blockgrid">';
-  html+='<button class="card blockcard" data-act="sys-section" data-section="__all__">'+
-    '<span class="pill '+(allN?"":"grey")+'">'+(allN?qCount(allN)+" open":"No MCQs yet")+'</span>'+
-    '<h3 style="margin-top:11px">All '+esc(sub)+' MCQs</h3><p>Every '+esc(sub)+' question in one set, across all blocks.</p></button>';
+  var emptySystems=[];
+  if(allN){
+    html+='<button class="card blockcard" data-act="sys-section" data-section="__all__">'+
+      '<span class="pill">'+qCount(allN)+' open</span>'+
+      '<h3 style="margin-top:11px">All '+esc(sub)+' MCQs</h3><p>Every '+esc(sub)+' question in one set, across all blocks.</p></button>';
+  }
   sections.forEach(function(sec){
     var n=systemQuestions(sub,sec,study.tag).length;
     var sp=S.sectionProgress[sub+"|"+sec];
+    if(!n){ emptySystems.push(sec); return; }
     html+='<button class="card blockcard" data-act="sys-section" data-section="'+esc(sec)+'">'+
-      '<span class="pill '+(n?"":"grey")+'">'+(n?qCount(n):"No MCQs yet")+'</span>'+
+      '<span class="pill">'+qCount(n)+'</span>'+
       '<h3 style="margin-top:11px">'+esc(sec)+'</h3><p>'+
-      (sp?sp.attempted+" attempted · "+Math.round(sp.correct/sp.attempted*100)+"% accuracy"
-         :n?"Not attempted yet":"MCQs for this system are being compiled")+'</p></button>';
+      (sp?sp.attempted+" attempted · "+Math.round(sp.correct/sp.attempted*100)+"% accuracy":"Not attempted yet")+'</p></button>';
   });
   if(generalN){
     html+='<button class="card blockcard" data-act="sys-section" data-section="__general__">'+
@@ -1687,6 +1766,15 @@ function vStudySystem(){
       '<h3 style="margin-top:11px">General</h3><p>'+esc(sub)+' MCQs not yet sorted into a system — practising them here keeps every question reachable.</p></button>';
   }
   html+='</div>';
+  if(!allN){
+    html+='<section class="card empty" style="margin-top:14px"><div class="eicon">'+icon("book",28)+'</div><h3>'+esc(sub)+' is coming soon</h3>'+
+      '<p>'+(study.tag!=="All"?'No '+esc(study.tag)+' MCQs are open for '+esc(sub)+' yet. Try the All filter or another subject.':'MCQs for '+esc(sub)+' are being compiled system by system.')+'</p>'+
+      '<button class="btn btn-primary" data-act="sys-back">Choose another subject</button></section>';
+  }
+  if(emptySystems.length){
+    html+='<details class="comingsoon"><summary>More systems coming soon — '+plural(emptySystems.length,"system")+(study.tag!=="All"?' with no '+esc(study.tag)+' MCQs yet':"")+'</summary>'+
+      '<div class="soonlist">'+emptySystems.map(function(sec){return '<span>'+esc(sec)+'</span>';}).join("")+'</div></details>';
+  }
   if(!isSubscribed()&&subjectTotal(sub)>allN){
     html+='<p class="muted small" style="margin-top:14px">Counts above show the MCQs open on the free plan (first '+FREE_LIMIT+' per subject). Full access opens the complete '+esc(sub)+' bank, system by system.</p>';
   }
@@ -1827,7 +1915,7 @@ function vQuestion(){
   html+='<div class="qnav"><button class="btn btn-ghost" data-act="q-prev" '+(ctx.index===0?"disabled":"")+'>'+icon("chevL",17)+' Previous</button>'+
     '<button class="btn btn-primary" data-act="q-next">'+(ctx.index===ctx.ids.length-1?(ctx.locked?"See the rest":"Finish"):"Next question")+' '+icon("chevR",17)+'</button></div>';
   if(!answered) html+='<p class="muted small" style="text-align:center;margin:13px 0 0">Tap an option — the answer and explanation appear straight away.</p>';
-  return html+'</section></div>';
+  return html+'</section>'+installBannerHtml()+'</div>';
 }
 function vContextSummary(){
   var answered=Object.keys(ctx.answers).length, right=0;
@@ -1840,7 +1928,7 @@ function vContextSummary(){
     '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
     (S.wrong.length?'<button class="btn btn-primary" data-act="go" data-view="review">Review wrong answers ('+S.wrong.length+')</button>':"")+
     '<button class="btn btn-soft" data-act="q-mode" data-mode="quick">Quick review</button>'+
-    '<button class="btn btn-ghost" data-act="q-back">Back to subjects</button></div></section>';
+    '<button class="btn btn-ghost" data-act="q-back">Back to subjects</button></div></section>'+installBannerHtml();
 }
 function vQuickReview(){
   var html='<p class="muted small" style="margin:0 0 15px">The whole set on one page, correct answers highlighted. Tick “Mark as learned” as each one sticks.</p>';
@@ -1882,25 +1970,25 @@ function vExamSetup(){
       '<div style="flex:1;min-width:200px"><span class="pill violet">Last mock exam</span><h3 style="margin:8px 0 3px;font-size:17px">'+esc(S.lastExam.title)+'</h3>'+
       '<p class="muted small" style="margin:0">'+S.lastExam.correct+' correct · '+S.lastExam.wrong+' wrong · '+S.lastExam.skipped+' skipped · '+fmtDate(S.lastExam.at)+'</p></div></section>';
   }
-  html+='<div class="examgrid"><section class="card pad"><h2 style="margin:0 0 14px;font-size:19px">Your mock</h2>'+
-    '<label class="field">Year</label><div class="chiprow" style="margin-bottom:18px">'+
+  html+='<div class="examgrid"><section class="card pad examform"><h2 style="margin:0 0 18px;font-size:19px">Your mock</h2>'+
+    '<label class="field">Year</label><div class="examchips">'+
     YEARS.map(function(y){return '<button class="chip '+(examSetup.year===y.name?"active":"")+'" data-act="exam-year" data-year="'+y.name+'">'+y.name+'</button>';}).join("")+'</div>'+
-    '<label class="field">Block</label><div class="chiprow" style="margin-bottom:18px">'+
+    '<label class="field">Block</label><div class="examchips">'+
     year.blocks.map(function(b){return '<button class="chip '+(examSetup.block===b?"active":"")+'" data-act="exam-block" data-block="'+b+'" title="'+esc(blockModules(b))+'">'+b+'</button>';}).join("")+'</div>'+
-    '<label class="field">Number of questions</label><div class="chiprow">'+
+    '<label class="field">Number of questions</label><div class="examchips countchips">'+
     [10,20,30,50].map(function(n){
       var locked=!isSubscribed()&&n>10;
       return '<button class="chip '+(examSetup.count===n?"active":"")+'" data-act="exam-count" data-count="'+n+'">'+n+(locked?" · Premium":"")+'</button>';
     }).join("")+'</div>'+
-    (!isSubscribed()?'<p class="muted small" style="margin:12px 0 0">Free plan mocks are 10 MCQs. Full access opens 20, 30 and 50.</p>':"")+
+    (!isSubscribed()?'<p class="muted small" style="margin:12px 0 0;line-height:1.55">Free plan mocks are 10 MCQs. Full access opens 20, 30 and 50.</p>':"")+
     '</section>';
   var take=Math.min(examSetup.count,pool.length);
   html+='<section class="card pad"><h2 style="margin:0 0 4px;font-size:19px">'+examSetup.year+' · '+examSetup.block+'</h2>'+
     (blockModules(examSetup.block)?'<p class="muted small" style="margin:0 0 12px;font-weight:700;color:var(--teal)">'+esc(blockModules(examSetup.block))+'</p>':'<div style="height:8px"></div>');
   if(!pool.length){
     var liveBlocks=[]; YEARS.forEach(function(yy){ yy.blocks.forEach(function(bb){ if(blockCount(yy.name,bb)) liveBlocks.push(yy.name+" "+bb+" ("+blockCount(yy.name,bb)+")"); }); });
-    html+='<p class="muted" style="line-height:1.65;margin:0 0 16px">This block’s MCQs are still being compiled, so there is no mock here yet. Blocks open for mocks right now: '+liveBlocks.join(", ")+'.</p>'+
-      '<button class="btn btn-ghost" disabled>Start exam</button>';
+    html+='<p class="muted" style="line-height:1.65;margin:0 0 16px"><b style="color:var(--ink)">'+examSetup.year+' '+examSetup.block+' is coming soon.</b> Its MCQs are still being compiled, so there is no mock here yet. Blocks open for mocks right now: '+liveBlocks.join(", ")+'.</p>'+
+      '<button class="btn btn-primary" data-act="go" data-view="study">Study an open block</button>';
   }else{
     html+='<div class="grid" style="gap:10px;margin-bottom:18px">'+
       '<div style="display:flex;justify-content:space-between"><span class="muted">Subjects mixed</span><b>'+subjectsIn(examSetup.year,examSetup.block).join(", ")+'</b></div>'+
@@ -1915,7 +2003,7 @@ function vExamSetup(){
 function startExam(){
   var pool=questionsIn(examSetup.year,examSetup.block);
   if(!pool.length){ toast("No MCQs in this block yet."); return; }
-  if(!isSubscribed()&&examSetup.count>10){ openPaywall("Mocks of 20–50 MCQs come with full access."); return; }
+  if(!isSubscribed()&&examSetup.count>10){ openPaywall("Mocks of 20–50 MCQs come with full access.","exam"); return; }
   var ids=shuffle(pool).slice(0,Math.min(examSetup.count,pool.length)).map(function(q){return q.id;});
   toast("Setting your mock…");
   ensureQuestions(ids).then(function(ok){
@@ -2142,8 +2230,10 @@ function progressSection(){
       '<div><b style="font-size:17px">'+p.correct+' correct of '+p.attempted+' attempted</b><p class="muted small" style="margin:4px 0 0">Overall accuracy across all subjects.</p></div></div>';
     subs.forEach(function(sub){
       var pr=S.progress[sub], pct=Math.round(pr.correct/pr.attempted*100);
-      html+='<div class="progrow"><div class="top"><b>'+esc(sub)+'</b><span class="muted">'+pr.attempted+' attempted · '+pct+'% accuracy</span></div>'+
-        '<div class="progress"><i style="width:'+pct+'%"></i></div>';
+      var bankN=subjectTotal(sub);
+      var completion=bankN?Math.min(100,Math.round(Math.min(pr.attempted,bankN)/bankN*100)):0;
+      html+='<div class="progrow"><div class="top"><b>'+esc(sub)+'</b><span class="muted">'+pr.attempted+(bankN?' of '+qCount(bankN):"")+' attempted · '+completion+'% complete · '+pct+'% accuracy</span></div>'+
+        '<div class="progress" aria-label="'+completion+'% of '+esc(sub)+' attempted"><i style="width:'+completion+'%"></i></div>';
       Object.keys(S.sectionProgress).filter(function(k){return k.indexOf(sub+"|")===0;}).sort().forEach(function(k){
         var sp=S.sectionProgress[k];
         html+='<p class="muted small" style="margin:8px 0 0;padding-left:14px">'+esc(k.split("|")[1])+' — '+sp.attempted+' attempted · '+Math.round(sp.correct/sp.attempted*100)+'%</p>';
@@ -2166,7 +2256,7 @@ function vProfile(){
       '<span class="avatar" style="width:56px;height:56px;border-radius:17px;font-size:22px">'+esc(S.user.email.charAt(0).toUpperCase())+'</span>'+
       '<div style="flex:1;min-width:210px"><h3 style="margin:0 0 4px;word-break:break-all">'+esc(S.user.email)+'</h3>'+
       '<span class="pill '+(isSubscribed()?"green":"amber")+'">'+esc(subLabel())+'</span></div>'+
-      (isSubscribed()?"":'<button class="btn btn-primary" data-act="paywall">'+icon("zap",16)+' Upgrade · '+PRICE+'/mo</button>')+'</section>';
+      '</section>';
   }
   if(profileNotice) html+='<div class="noticebar" style="margin-top:16px">'+icon("info",18)+'<div>'+esc(profileNotice)+'</div></div>';
   html+=progressSection();
@@ -2209,7 +2299,6 @@ function vProfile(){
   html+='<div class="sectiontitle"><h2>Need a hand?</h2></div><section class="card pad">'+
     '<p class="muted" style="margin:0 0 13px;line-height:1.65">Payment or activation trouble? Email <b style="color:var(--ink)">'+SUPPORT_EMAIL+'</b> from your registered address with your payment date. We reply from the same inbox that activates accounts, so nothing gets lost between teams.</p>'+
     '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
-    (isSubscribed()?"":'<button class="btn btn-primary btn-sm" data-act="paywall">'+icon("zap",15)+' See the QR code</button>')+
     '<button class="btn btn-ghost btn-sm" data-act="copy-email">'+icon("copy",15)+' Copy '+SUPPORT_EMAIL+'</button>'+
     '<button class="btn '+(resetArmed?"btn-danger":"btn-ghost")+' btn-sm" data-act="reset">'+
     (resetArmed?"Tap again to erase progress on this device":"Reset progress on this device")+'</button></div></section>';
@@ -2230,7 +2319,9 @@ function vAbout(){
   'Support: <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> — payment and activation questions are answered from the same inbox.</p>'+
   '</section>'+
   '<div class="sectiontitle"><h2>What’s new</h2></div><section class="card pad">'+
-    '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">Dec 2026</div></div>'+
+    '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">18 Dec 2026</div></div>'+
+    '<p>Cleaner first impression and clearer full access: benefits-first payment page with account-first guidance for guests, copyable payment details, empty systems and programs tucked into “coming soon”, pricing higher for new students, loading skeletons instead of zero counts, an install prompt after your first few MCQs, dd/mm/yyyy exam dates, and subject bars that now show completion.</p></div>'+
+    '<div class="relrow"><div class="ver"><b>1.5.1</b><div class="muted tiny">Dec 2026</div></div>'+
     '<p>Small fixes from student testing: one consistent subject count, tidier year cards and counts, and a cleaner mock-exam flow. Repeated MCQs and Last Aid now appear once their sets are marked.</p></div>'+
     '<div class="relrow"><div class="ver"><b>1.5.0</b><div class="muted tiny">Dec 2026</div></div>'+
     '<p>System-wise MCQs now follow the UHS modular curriculum subject by subject — Anatomy by region, Physiology by system, Medicine by specialty — and every block is labelled with its UHS modules, from Foundation-I in Block 1 to Medicine &amp; Paediatrics in Final Block A.</p></div>'+
@@ -2288,7 +2379,29 @@ function isIOSDevice(){
     (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 }
 function isAndroidDevice(){ return /android/i.test(navigator.userAgent); }
-window.__mediaceInstallReady=function(){ if(view==="profile") render(true); };
+window.__mediaceInstallReady=function(){
+  if(view==="profile"||view==="home"||view==="question") render(true);
+};
+function installBannerHtml(){
+  if(isStandaloneApp()||S.installDismissed) return "";
+  if(overallProgress().attempted<3) return "";
+  var canPrompt=!!window.__mediaceInstallPrompt;
+  var steps=isIOSDevice()
+    ? 'On iPhone, open MediAce in <b style="color:var(--ink)">Safari</b>, tap <b style="color:var(--ink)">Share</b> → <b style="color:var(--ink)">Add to Home Screen</b> → <b style="color:var(--ink)">Add</b>.'
+    : canPrompt
+      ? 'Tap Install and confirm — MediAce will sit on your home screen and open full-screen.'
+      : isAndroidDevice()
+        ? 'In Chrome, tap the menu <b style="color:var(--ink)">⋮</b> → <b style="color:var(--ink)">Install app</b> / <b style="color:var(--ink)">Add to Home screen</b>.'
+        : 'On Android use Chrome menu <b style="color:var(--ink)">⋮</b> → <b style="color:var(--ink)">Install app</b>; on iPhone use Safari <b style="color:var(--ink)">Share</b> → <b style="color:var(--ink)">Add to Home Screen</b>.';
+  return '<section class="card installbanner" aria-label="Install MediAce">'+
+    '<span class="iicon">'+icon("smartphone",25)+'</span>'+
+    '<div style="flex:1;min-width:220px"><h3>Keep MediAce one tap away</h3>'+
+    '<p>You have started practising — install MediAce for full-screen revision between lectures, quicker opening, and your place saved on this device. '+steps+'</p>'+
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">'+
+    (canPrompt?'<button class="btn btn-primary btn-sm" data-act="install-app">'+icon("download",16)+' Install MediAce</button>':"")+
+    '<button class="btn btn-ghost btn-sm" data-act="go" data-view="profile">See install steps</button>'+
+    '<button class="btn btn-ghost btn-sm" data-act="install-dismiss">Not now</button></div></div></section>';
+}
 function installSection(){
   var html='<div class="sectiontitle"><h2>MediAce on your phone</h2></div>';
   if(isStandaloneApp()){
@@ -2658,21 +2771,21 @@ function bulkImportSection(){
 function publishKitSection(){
   return '<div class="sectiontitle"><h2>Publish on GitHub Pages — Android &amp; iPhone</h2></div>'+
   '<section class="card pad">'+
-  '<p class="muted" style="margin:0;line-height:1.65">MediAce is an installable web app (PWA) — no Play Store, no App Store, no store fees. Publish it free on <b style="color:var(--ink)">GitHub Pages</b> and students install it from the link: Android shows an Install button, iPhone uses Safari → Share → Add to Home Screen. All paths are relative, so it works under a project subpath like <b style="color:var(--ink)">mediaceapp.github.io/mediace/</b>. Publish under the <b style="color:var(--ink)">MediAce brand organization</b> — never a personal account — so the public link, repository and commit history show only the MediAce name.</p>'+
+  '<p class="muted" style="margin:0;line-height:1.65">MediAce is an installable web app (PWA) — no Play Store, no App Store, no store fees. Publish it free on <b style="color:var(--ink)">GitHub Pages</b> and students install it from the link: Android shows an Install button, iPhone uses Safari → Share → Add to Home Screen. All paths are relative, so it works under a project subpath like <b style="color:var(--ink)">mediace-abw.github.io/mediace/</b>. Publish from the <b style="color:var(--ink)">mediace-abw/mediace</b> brand repository — never a personal account — so the public link, repository and commit history show only the MediAce name.</p>'+
   '<ol class="installsteps">'+
-  '<li>Create a free GitHub <b>organization</b> named <b>mediaceapp</b> (GitHub → + → New organization). Set its display name to <b>MediAce</b> and its public email to the MediAce support address. Keep your personal profile private and do not list yourself as a public member.</li>'+
-  '<li>Inside the <b>mediaceapp</b> organization, create a repository named <b>mediace</b> (public).</li>'+
-  '<li>Upload <b>index.html</b> and the whole <b>assets</b> folder (manifest, icons, QR) to the repository root.</li>'+
+  '<li>Use the MediAce brand GitHub account <b>mediace-abw</b> with public email <b>mediace.support@gmail.com</b>.</li>'+
+  '<li>Open the <b>mediace-abw/mediace</b> repository.</li>'+
+  '<li>Upload the refreshed <b>index.html</b>, <b>README.md</b> and the whole <b>assets</b> folder (manifest, icons, QR) to the repository root.</li>'+
   '<li>Upload <b>sw.js</b> to the repository <b>root, next to index.html</b> — download it below if you do not have the project files. This service worker powers fast repeat loads and the offline screen; it must not stay inside assets, or its scope cannot cover the app.</li>'+
   '<li>In the repository: <b>Settings → Pages → Build and deployment → Deploy from a branch → main / (root)</b>, then Save.</li>'+
-  '<li>After a minute your app is live at <b>mediaceapp.github.io/mediace/</b> — share that one link everywhere.</li>'+
+  '<li>After a minute your app is live at <b>mediace-abw.github.io/mediace/</b> — share that one link everywhere.</li>'+
   '<li>Before uploading, set your Git commit name/email to the MediAce brand (or GitHub\'s noreply email) so commit history never shows a personal name or email.</li>'+
   '<li>In Supabase → Authentication → URL Configuration, add that GitHub Pages address as the <b>Site URL</b> and a <b>Redirect URL</b>, so sign-in and password-reset emails return to the published app.</li></ol>'+
   '<div class="codeblock">mediace/  (repository root)\n├── index.html\n├── sw.js                  ← download below, root level\n└── assets/\n    ├── manifest.webmanifest\n    ├── icon-192.png · icon-512.png · icon-maskable-512.png\n    ├── apple-touch-icon.png\n    └── raast-qr-800.png</div>'+
   '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
   '<button class="btn btn-primary btn-sm" data-act="download-sw">'+icon("download",15)+' Download sw.js for GitHub root</button>'+
   '<button class="btn btn-ghost btn-sm" data-act="go" data-view="profile">'+icon("smartphone",15)+' See the student install steps</button></div>'+
-  '<p class="muted small" style="margin:14px 0 0;line-height:1.65">The service worker caches only the app shell (page, icons, QR) — Supabase questions, answers and subscription data are never cached. When you update the app, replace index.html in the repository and students get the new version automatically.</p>'+
+  '<p class="muted small" style="margin:14px 0 0;line-height:1.65">The service worker caches only the app shell (page, icons, QR) — Supabase questions, answers and subscription data are never cached. When you update the app, replace index.html and sw.js in the repository; the new cache version makes students pick up the update automatically.</p>'+
   '</section>';
 }
 
@@ -2761,29 +2874,68 @@ function openModal(html){
     '<div class="overlay" data-act="overlay"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';
 }
 function closeModal(){ document.getElementById("modalRoot").innerHTML=""; }
-function openPaywall(reason){
+function openPaywall(reason,kind){
+  var isExam=kind==="exam"||/mock/i.test(reason||"")||view==="exam";
+  var subjectTitle="";
+  if(ctx&&ctx.title&&view==="question") subjectTitle=ctx.title;
+  else if(reason){
+    var saved=String(reason).match(/saved place in (.+?) is past/i);
+    if(saved) subjectTitle=saved[1];
+  }
+  var headline=isExam
+    ? "Unlock longer mocks and the full bank"
+    : subjectTitle
+      ? "Finish "+subjectTitle+" without the free limit"
+      : "Open the full question bank";
+  var intro=isExam
+    ? "Free mocks stop at 10 MCQs. Full access opens 20, 30 and 50-MCQ timed mocks — plus every subject, Past Paper, Repeated and Last Aid set."
+    : subjectTitle
+      ? "You have reached the free "+FREE_LIMIT+" MCQs for "+subjectTitle+". Full access opens the rest of this set and every other block and subject."
+      : "Full access opens every MCQ in every block — Past Papers, Repeated, Last Aid and longer mocks included.";
+  var benefits=isExam
+    ? ["20, 30 and 50-MCQ timed mocks","Every MCQ in every block and subject","Past Paper, Repeated and Most Important sets","Review list, bookmarks, flashcards and notes"]
+    : ["Every MCQ in every subject and block","Past Paper, Repeated and Most Important sets","Longer timed mocks — 20, 30 and 50 MCQs","Review list, bookmarks, flashcards and notes"];
+  var guest=!S.user;
+  var steps=guest
+    ? '<div class="step"><b class="num">1</b><span><b>Create your free MediAce account first</b> — payment is activated on that registered email.</span></div>'+
+      '<div class="step"><b class="num">2</b><span>Scan the QR and pay <b>Rs. 800</b> with Raast, UBL Pay, Easypaisa, JazzCash or your bank app.</span></div>'+
+      '<div class="step"><b class="num">3</b><span>Email <b>'+SUPPORT_EMAIL+'</b> from your registered address. A payment screenshot helps.</span></div>'+
+      '<div class="step"><b class="num">4</b><span>We activate by hand — usually the same day, always within 24 hours. Sign in again and it is all open.</span></div>'
+    : '<div class="step"><b class="num">1</b><span>Scan the QR with Raast, UBL Pay, Easypaisa, JazzCash or your bank app. On the same phone, save/screenshot the QR first or use the copy buttons below.</span></div>'+
+      '<div class="step"><b class="num">2</b><span>Pay <b>Rs. 800</b> — one month, everything open, no auto-renewal.</span></div>'+
+      '<div class="step"><b class="num">3</b><span>Email <b>'+SUPPORT_EMAIL+'</b> from <b>'+esc(S.user.email)+'</b>. A payment screenshot helps.</span></div>'+
+      '<div class="step"><b class="num">4</b><span>We activate by hand — usually the same day, always within 24 hours. Sign in again and it is all open.</span></div>';
+
   openModal(
     '<button class="iconbtn close" data-act="close-modal" aria-label="Close">'+icon("x",19)+'</button>'+
-    '<span class="pill amber">'+icon("lock",13)+' Free MCQs finished</span>'+
-    '<h2 style="margin-top:13px">Open the full question bank</h2>'+
-    '<p class="muted" style="line-height:1.65;margin:0">'+(reason?esc(reason)+" ":"")+
-    'That was the free '+FREE_LIMIT+' for this subject. Full access opens every MCQ in every block — Past Papers, Repeated, Last Aid and longer mocks included.</p>'+
+    '<span class="pill amber">'+icon("lock",13)+' '+(isExam?"Longer mocks are Premium":subjectTitle?"Free MCQs finished":"Full access")+'</span>'+
+    '<h2 style="margin-top:13px">'+esc(headline)+'</h2>'+
+    '<p class="muted" style="line-height:1.65;margin:0">'+esc(intro)+(reason&&!subjectTitle&&!isExam?" "+esc(reason):"")+'</p>'+
+    '<ul class="paybenefits">'+benefits.map(function(b){
+      return '<li>'+icon("check",17)+'<span>'+esc(b)+'</span></li>';
+    }).join("")+'</ul>'+
     (profileNotice?'<div class="formerror" style="margin-top:15px">'+esc(profileNotice)+'</div>':"")+
-    '<div style="display:flex;align-items:baseline;gap:9px;margin:19px 0 4px"><span class="pricebig" style="color:var(--teal)">'+PRICE+'</span><span class="muted" style="font-weight:800">/ month, everything open</span></div>'+
+    '<div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:20px 0 4px"><span class="pricebig" style="color:var(--teal)">'+PRICE+'</span><span class="muted" style="font-weight:800">/ month · about Rs 27/day</span></div>'+
+    '<p class="muted small" style="margin:0;line-height:1.6">One month of everything. Try the free MCQs first — pay only when MediAce earns its place in your revision.</p>'+
+    (guest
+      ? '<div class="accountfirst">'+icon("user",21)+'<div><b>Create your account before you pay.</b><br><span class="muted">That way your payment, progress and subscription attach to one registered email — nothing paid into the void.</span>'+
+        '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button class="btn btn-primary btn-sm" data-act="signup">'+icon("user",16)+' Create free account</button>'+
+        '<button class="btn btn-ghost btn-sm" data-act="signin">I already have an account</button></div></div></div>'
+      : "")+
     '<img class="qrimg" src="'+QR_IMAGE+'" alt="Raast UBL Pay QR code — Study with MediAce, Rs. 800, expiry 31 Dec 2027">'+
     '<p class="qrcaption">Raast, UBL Pay, Easypaisa, JazzCash or your bank app · <b>Rs. 800</b> · “Study with MediAce” · valid until 31 Dec 2027</p>'+
-    '<div class="steps">'+
-      '<div class="step"><b class="num">1</b><span>Scan the QR with Raast, UBL Pay, Easypaisa, JazzCash or your bank app.</span></div>'+
-      '<div class="step"><b class="num">2</b><span>Pay <b>Rs. 800</b> — that is one month, everything open, no auto-renewal.</span></div>'+
-      '<div class="step"><b class="num">3</b><span>Email <b>'+SUPPORT_EMAIL+'</b> from the address you registered with. A payment screenshot helps.</span></div>'+
-      '<div class="step"><b class="num">4</b><span>We activate by hand within 24 hours, usually the same day. Sign in again and it is all open.</span></div></div>'+
-    '<div class="explain" style="margin-top:0"><b class="head">'+icon("mail",17)+' After paying</b>'+
-    'Send your registered email address to <b>'+SUPPORT_EMAIL+'</b> and we will activate your account within 24 hours.'+
-    (S.user?'<div class="small" style="margin-top:8px">Send it from: <b>'+esc(S.user.email)+'</b></div>':"")+'</div>'+
-    '<div style="display:grid;gap:10px;margin-top:18px">'+
-    (S.user?"":'<button class="btn btn-primary" data-act="signin">'+icon("user",17)+' Create your account first</button>')+
-    '<a class="btn btn-soft" href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent("MediAce subscription payment")+'&body='+encodeURIComponent("Assalam-o-Alaikum, I have just paid Rs 800 for one month of MediAce full access. My registered email is: ")+'">'+icon("mail",17)+' Email payment confirmation</a>'+
-    '<button class="btn btn-ghost" data-act="copy-email">'+icon("copy",16)+' Copy '+SUPPORT_EMAIL+'</button>'+
+    '<div class="copyrow">'+
+      '<button class="btn btn-ghost btn-sm" data-act="copy-amount">'+icon("copy",15)+' Copy amount: 800</button>'+
+      '<button class="btn btn-ghost btn-sm" data-act="copy-email">'+icon("copy",15)+' Copy '+SUPPORT_EMAIL+'</button></div>'+
+    '<div class="steps">'+steps+'</div>'+
+    '<div class="paytrust">'+
+      '<div>'+icon("shield",18)+'<span><b>No auto-renewal.</b> No card on file — after 30 days you simply return to the free plan, and your progress stays.</span></div>'+
+      '<div>'+icon("check",18)+'<span><b>Refund if activation fails.</b> If we cannot activate your account, or you paid twice by mistake, email us and we will refund or extend your access.</span></div>'+
+      '<div>'+icon("clock",18)+'<span><b>Typical activation: same day.</b> Accounts are activated by hand within 24 hours of your payment email; your 30 days start when access opens.</span></div></div>'+
+    '<div style="display:grid;gap:10px;margin-top:19px">'+
+    (guest
+      ? '<button class="btn btn-primary" data-act="signup">'+icon("user",17)+' Create account, then pay</button>'
+      : '<a class="btn btn-primary" href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent("MediAce subscription payment")+'&body='+encodeURIComponent("Assalam-o-Alaikum, I have just paid Rs 800 for one month of MediAce full access. My registered email is: "+S.user.email)+'">'+icon("mail",17)+' Email payment confirmation</a>')+
     '<button class="btn btn-ghost" data-act="close-modal">Keep using the free MCQs</button></div>');
 }
 var authMode="signin", authMessage="", authError="";
@@ -2919,6 +3071,8 @@ document.addEventListener("click",function(e){
     return;
   }
   if(act==="signin"){ openSignin("signin"); return; }
+  if(act==="signup"){ openSignin("signup"); return; }
+  if(act==="install-dismiss"){ S.installDismissed=true; save(); render(true); return; }
   if(act==="auth-tab"){ authMode=t.dataset.mode; authError=""; authMessage=""; renderAuthModal(); return; }
   if(act==="auth-forgot"){
     var em=(document.getElementById("authEmail")||{}).value||"";
@@ -2934,6 +3088,12 @@ document.addEventListener("click",function(e){
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(SUPPORT_EMAIL).then(function(){toast("Copied: "+SUPPORT_EMAIL);},function(){toast(SUPPORT_EMAIL);});
     }else toast(SUPPORT_EMAIL);
+    return;
+  }
+  if(act==="copy-amount"){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText("800").then(function(){toast("Copied amount: Rs 800");},function(){toast("Amount: Rs 800");});
+    }else toast("Amount: Rs 800");
     return;
   }
   if(act==="reset"){
@@ -2995,7 +3155,7 @@ document.addEventListener("click",function(e){
   if(act==="q-prev"){ if(ctx.index>0){ctx.index--; saveContinue(); render(); window.scrollTo(0,0); clearOptionCarryover();} return; }
   if(act==="q-next"){
     if(ctx.index<ctx.ids.length-1){ ctx.index++; saveContinue(); render(); window.scrollTo(0,0); clearOptionCarryover(); }
-    else if(ctx.locked){ openPaywall(); }
+    else if(ctx.locked){ openPaywall("","subject"); }
     else { ctx.finished=true; render(); window.scrollTo(0,0); }
     return;
   }
@@ -3181,8 +3341,19 @@ document.addEventListener("change",function(e){
   }
   else if(kind==="note-block"){ notesBlock=t.value; pendingNoteImage=null; render(true); }
   else if(kind==="exam-date"){
-    S.examDate=t.value; save();
-    toast(t.value?"Countdown set. Best of luck.":"Exam date cleared.");
+    var raw=t.value.trim();
+    if(!raw){ S.examDate=""; save(); toast("Exam date cleared."); render(true); return; }
+    var m=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    var valid=false, iso="";
+    if(m){
+      var dd=Number(m[1]), mm=Number(m[2]), yyyy=Number(m[3]);
+      var d=new Date(yyyy,mm-1,dd);
+      valid=d.getFullYear()===yyyy&&d.getMonth()===mm-1&&d.getDate()===dd;
+      if(valid) iso=yyyy+"-"+("0"+mm).slice(-2)+"-"+("0"+dd).slice(-2);
+    }
+    if(!valid){ toast("Enter the exam date as dd/mm/yyyy — for example 31/12/2026."); render(true); return; }
+    S.examDate=iso; save();
+    toast("Countdown set for "+fmtDateInput(iso)+". Best of luck.");
     render(true);
   }
   else if(kind==="note-image"){
@@ -3245,12 +3416,22 @@ refreshSessionIfNeeded().then(function(ok){
   render(true);
 });
 </script>
-<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}</style>
 <script>
-document.addEventListener('contextmenu',function(e){e.preventDefault()});
-document.addEventListener('copy',function(e){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault()});
-document.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','x','s','p','u'].includes(k)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault();if(k==='printscreen'){navigator.clipboard&&navigator.clipboard.writeText('');}});
-document.addEventListener('dragstart',function(e){e.preventDefault()});
+(function(){
+  function editable(el){ return el&&/INPUT|TEXTAREA|SELECT/.test(el.tagName||""); }
+  document.addEventListener("contextmenu",function(e){ if(!editable(e.target)) e.preventDefault(); });
+  document.addEventListener("selectstart",function(e){ if(!editable(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart",function(e){ e.preventDefault(); });
+  document.addEventListener("copy",function(e){ if(!editable(document.activeElement)) e.preventDefault(); });
+  document.addEventListener("cut",function(e){ if(!editable(document.activeElement)) e.preventDefault(); });
+  document.addEventListener("keydown",function(e){
+    var k=String(e.key||"").toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&["c","x","s","p","u"].indexOf(k)>=0&&!editable(document.activeElement)) e.preventDefault();
+    if(k==="printscreen"&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText("").catch(function(){});
+    }
+  });
+})();
 </script>
 </body>
 </html>

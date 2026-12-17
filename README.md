@@ -1,5 +1,9 @@
 # MediAce — Ace every block
 
+**Live app:** https://mediace-abw.github.io/mediace/  
+**Version:** 1.6.0 (18 Dec 2026)  
+**Support:** mediace.support@gmail.com
+
 MCQ practice for UHS MBBS students, organised the way UHS examines:
 by year, block and subject — 1st Year Blocks 1–3, 2nd Year Blocks 4–6,
 3rd Year Blocks 7–9, 4th Year Blocks 10–12, and Final Year Block A
@@ -9,11 +13,26 @@ plus system-wise practice for every subject.
 Past-paper MCQs with an explanation after each answer, timed mock tests,
 a review list of everything you got wrong, bookmarks, flashcards and
 block notes. The first 5 MCQs of every subject are free; full access is
-Rs 800/month.
+Rs 800/month (about Rs 27/day), paid by Raast / UBL Pay QR. There is no
+auto-renewal.
 
-MediAce is an installable web app: open it on Android and tap Install,
-or on iPhone use Safari → Share → Add to Home Screen.
+## Install MediAce
 
-Support: mediace.support@gmail.com
+MediAce installs from the browser — no Play Store or App Store needed:
+
+- **Android (Chrome):** open the live link, then tap **Install app**
+  in MediAce or Chrome menu **⋮ → Install app / Add to Home screen**.
+- **iPhone (Safari):** open the live link in Safari, tap **Share →
+  Add to Home Screen → Add**.
+
+The MediAce icon then sits on the home screen and opens full-screen.
+
+## Publish / update
+
+Upload `index.html`, `sw.js`, `README.md`, `.nojekyll`, and the whole
+`assets/` folder to the root of the **mediace-abw/mediace** repository.
+GitHub Pages should deploy from `main` / root. The service worker cache
+version is `mediace-shell-v7`, so installed students pick up v1.6.0
+automatically.
 
 © 2026 MediAce. All rights reserved.
