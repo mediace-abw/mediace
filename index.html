@@ -535,7 +535,7 @@ var BLOCK_MODULES = {
   "Block B":"Surgery & Gynaecology / Obstetrics"
 };
 function blockModules(block){ return BLOCK_MODULES[block]||""; }
-var BANK_TOTAL = 0, BANK_BLOCKS = 14, BANK_SUBJECTS = 0;
+var BANK_TOTAL = 0, BANK_BLOCKS = 14, BANK_SUBJECTS = 0, BANK_SYSTEMS = 0;
 var bankStatus = "loading", bankError = "";
 var TAGS = ["All","Past Paper","Repeated","Important","Most Important"];
 /* Student support mailbox. */
@@ -544,7 +544,7 @@ var SUPPORT_EMAIL = "mediace.support@gmail.com";
    status: unknown|checking|yes|no|unavailable */
 var adminAccess = {status:"unknown", error:""};
 var PRICE = "Rs 800";
-var APP_VERSION = "1.6.2";
+var APP_VERSION = "1.6.3";
 var SUPABASE_URL = "https://vaowcgqjwarvdptkzpai.supabase.co";
 var SUPABASE_KEY = "sb_publishable_DVrxsgvxUSsX22EgWlb47w_d4myfwET";
 var QR_IMAGE = "assets/raast-qr-800.png";
@@ -595,22 +595,75 @@ var SYSTEMS = {
   "ENT":["Ear","Nose & Paranasal Sinuses","Throat"],
   "Dermatology":["General Dermatology","Infectious Skin Diseases","Inflammatory Skin Diseases","Skin Tumours"],
   "Psychiatry":["General Psychiatry","Mood, Anxiety & Psychotic Disorders","Child & Adolescent Psychiatry","Substance Use","Psychopharmacology"],
-  "Orthopaedics & Rheumatology":["Orthopedics & Trauma","Rheumatology","Fractures & Dislocations"],
+  "Orthopaedics":["Orthopedics & Trauma","Fractures & Dislocations","Rheumatology"],
   "Microbiology":["Bacteriology","Virology","Parasitology","Mycology","Immunology"],
-  "Family Health-II":["Family Medicine","Preventive Care","Common Presentations"],
-  "Patient Safety":["Safety Culture","Medical Errors","Infection Control"]
+  "Urology":["General Urology","Kidney & Ureter","Bladder & Prostate","Male Genitalia"],
+  "Anaesthesia":["General Anaesthesia","Regional Anaesthesia","Airway & Ventilation","Critical Care"],
+  "Radiology":["General Radiology","Chest Imaging","Abdominal Imaging","Neuroimaging","Musculoskeletal Imaging"],
+  "Emergency Medicine":["Resuscitation","Trauma & Emergencies","Medical Emergencies","Toxicology & Bites"]
 };
-/* Older question rows use these subject spellings; they share the
-   systems list of the canonical subject. */
-var SUBJECT_ALIASES = { "Behavioral Sciences":"Behavioural Sciences",
+/* Subjects are the canonical medical subjects only (Anatomy, Physiology,
+   Biochemistry, Community Medicine, Medicine, Surgery, ...). Everything
+   narrower stored in module_name — a system (Cardiovascular, GIT, Renal),
+   a section/specialty (Cardiology, Histology, Embryology), a module name
+   (Foundation-I, Neurosciences) or a spelling variant (Obstetrics &
+   Gynaecology) — is a subdivision of one of those subjects, never a
+   subject of its own. This map groups every such value under its
+   canonical subject for counting and system-wise browsing; the stored
+   question rows themselves are untouched. A module_name missing from
+   both SUBJECT_ORDER and this map is not counted as a subject. */
+var SUBJECT_ALIASES = {
+  /* spelling / naming variants of a canonical subject */
+  "Behavioral Sciences":"Behavioural Sciences",
   "Otorhinolaryngology":"ENT", "Eye":"Ophthalmology",
   "Forensic Medicine & Toxicology":"Forensic Medicine",
-  "Gynae & Obs":"Gynaecology & Obstetrics", "Pediatrics":"Paediatrics" };
+  "Gynae & Obs":"Gynaecology & Obstetrics", "Pediatrics":"Paediatrics",
+  "Obstetrics & Gynaecology":"Gynaecology & Obstetrics",
+  "Gynaecology and Obstetrics":"Gynaecology & Obstetrics",
+  "Gynaecology":"Gynaecology & Obstetrics", "Obstetrics":"Gynaecology & Obstetrics",
+  "General & Clinical Pharmacology":"Pharmacology",
+  "Orthopaedics & Rheumatology":"Orthopaedics",
+  "Radiology and Emergency Medicine":"Radiology",
+  /* Anatomy sections */
+  "Histology":"Anatomy", "Embryology":"Anatomy", "Histology/Embryology":"Anatomy",
+  "Head & Neck":"Anatomy", "Head & Neck, Special Senses":"Anatomy",
+  "Locomotor":"Anatomy", "Musculoskeletal & Locomotion-I":"Anatomy",
+  "Foundation":"Anatomy", "Foundation-I":"Anatomy",
+  /* Physiology systems */
+  "Blood":"Physiology", "Cardiovascular":"Physiology",
+  "Cardiovascular System":"Physiology", "Cardiovascular-I":"Physiology",
+  "Cardiovascular-II":"Physiology", "Respiratory":"Physiology",
+  "Respiratory System":"Physiology", "Respiratory-I":"Physiology",
+  "GIT":"Physiology", "Gastrointestinal":"Physiology", "GIT & Nutrition-I":"Physiology",
+  "Renal":"Physiology", "Renal-I":"Physiology",
+  "Endocrine":"Physiology", "Endocrinology & Reproduction-I":"Physiology",
+  "Reproduction":"Physiology", "Reproductive":"Physiology",
+  "Neurosciences":"Physiology", "Neurosciences-I":"Physiology",
+  "Clinical Physiology":"Physiology",
+  /* Biochemistry sections */
+  "Genetics":"Biochemistry", "Cell Biology":"Biochemistry",
+  "Molecular Biology":"Biochemistry",
+  /* Pathology / Microbiology sections */
+  "Inflammation":"Pathology", "Neoplasia":"Pathology",
+  "Haematology":"Pathology", "Hematopoetic & Lymphatic":"Pathology",
+  "Hematopoetic, Immunity & Transplant":"Pathology",
+  "Infectious Diseases":"Pathology", "Immunology":"Microbiology",
+  /* Community Medicine sections */
+  "Evidence Based Medicine":"Community Medicine",
+  "Foundation-II & EBM":"Community Medicine",
+  /* Medicine specialties */
+  "Cardiology":"Medicine", "Respiratory Medicine":"Medicine",
+  "Gastroenterology":"Medicine", "Nephrology":"Medicine",
+  "Endocrinology":"Medicine", "Neurology":"Medicine",
+  "Rheumatology":"Medicine",
+  /* Surgery sections */
+  "Paediatric Surgery":"Surgery"
+};
 var SUBJECT_ORDER = ["Anatomy","Physiology","Biochemistry","Pathology","Pharmacology",
   "Community Medicine","Behavioural Sciences","Forensic Medicine","Microbiology",
   "Medicine","Surgery","Paediatrics","Gynaecology & Obstetrics","Ophthalmology",
-  "ENT","Dermatology","Psychiatry","Orthopaedics & Rheumatology",
-  "Family Health-II","Patient Safety"];
+  "ENT","Dermatology","Psychiatry","Orthopaedics","Urology","Anaesthesia",
+  "Radiology","Emergency Medicine"];
 function canonSubject(sub){ return SUBJECT_ALIASES[sub]||sub; }
 function systemsFor(sub){ return SYSTEMS[canonSubject(sub)]||SYSTEMS[sub]||[]; }
 var SUBJECT_COLORS = {
@@ -619,8 +672,9 @@ var SUBJECT_COLORS = {
   "Microbiology":"#a16207","Medicine":"#0e7490","Surgery":"#475569","Paediatrics":"#db2777",
   "Gynaecology & Obstetrics":"#9333ea","ENT":"#0891b2","Ophthalmology":"#2563eb",
   "Otorhinolaryngology":"#0891b2","Behavioral Sciences":"#7c5cbf","Forensic Medicine":"#57534e",
-  "Family Health-II":"#0d9488","Patient Safety":"#b91c1c","Dermatology":"#c026d3",
-  "Psychiatry":"#7c3aed","Orthopaedics & Rheumatology":"#0369a1","Microbiology":"#a16207"
+  "Dermatology":"#c026d3","Psychiatry":"#7c3aed","Orthopaedics":"#0369a1",
+  "Urology":"#0f766e","Anaesthesia":"#334155","Radiology":"#7c2d12",
+  "Emergency Medicine":"#b91c1c"
 };
 
 /* ---------- question bank ---------- */
@@ -710,26 +764,27 @@ function systemQuestions(sub,sec,tag){
     return q.section===sec;
   });
 }
+/* The canonical subjects actually present in the bank, in curriculum
+   order. Systems, sections, module names and spelling variants stored
+   in module_name group under their subject via SUBJECT_ALIASES and
+   never appear — or count — as subjects of their own. */
 function orderedSubjects(){
-  var withQ=allSubjects(), out=[];
-  SUBJECT_ORDER.forEach(function(sub){
-    if(SYSTEMS[sub]||withQ.some(function(q){return canonSubject(q)===sub;})) out.push(sub);
+  var withQ=allSubjects();
+  return SUBJECT_ORDER.filter(function(sub){
+    return withQ.some(function(q){return canonSubject(q)===sub;});
   });
-  /* Subjects the live sections table lists beyond the built-in order. */
-  Object.keys(SYSTEMS).forEach(function(sub){
-    if(out.indexOf(canonSubject(sub))<0&&out.indexOf(sub)<0) out.push(sub);
-  });
-  withQ.forEach(function(sub){
-    var canon=canonSubject(sub);
-    if(out.indexOf(canon)<0&&out.indexOf(sub)<0) out.push(sub);
-  });
-  return out;
 }
 function tagCount(tag){ return countWhere(null,null,null,tag); }
 /* One subject count everywhere (hero, footer, System tile, About,
-   Admin): the subjects listed for system-wise study, derived from the
-   sections data plus any subject that has questions. */
+   Admin): canonical medical subjects with questions in the bank. */
 function bankSubjectCount(){ return orderedSubjects().length; }
+/* Systems & sections are the subdivisions inside those subjects.
+   The live count comes from the sections table (set in loadBank);
+   this built-in sum is only the fallback if that fetch fails. */
+function bankSystemCount(){
+  if(BANK_SYSTEMS) return BANK_SYSTEMS;
+  return orderedSubjects().reduce(function(n,sub){ return n+systemsFor(sub).length; },0);
+}
 /* "1 question", "2 questions" — singular handling for every count. */
 function plural(n,one,many){ return n+" "+(n===1?one:(many||one+"s")); }
 function qCount(n){ return plural(n,"question"); }
@@ -740,6 +795,7 @@ function refreshBankStats(){
   BANK_TOTAL=countWhere();
   BANK_BLOCKS=BLOCK_ROWS.length||14;
   BANK_SUBJECTS=bankSubjectCount();
+  BANK_SYSTEMS=bankSystemCount();
   YEARS.forEach(function(y){
     y.bank=yearCount(y.name);
     var blocks=BLOCK_ROWS.filter(function(b){return mapYear(b.year_name)===y.name;})
@@ -1086,15 +1142,19 @@ function loadBank(){
     /* Live subject -> system list from the sections table replaces the
        built-in fallback for every subject it covers, in display order. */
     if(res[3].ok&&Array.isArray(res[3].data)&&res[3].data.length){
-      var fromDb={};
+      var fromDb={}, seenSections={};
       res[3].data.forEach(function(row){
-        var sub=row.subject, sec=row.section_name;
-        if(sub&&sec){
+        /* Sections belong to a canonical subject; a variant subject
+           name in the table groups under that subject, not beside it. */
+        var sub=row.subject?canonSubject(row.subject):"", sec=row.section_name;
+        if(sub&&sec&&SUBJECT_ORDER.indexOf(sub)>=0){
           fromDb[sub]=fromDb[sub]||[];
           if(fromDb[sub].indexOf(sec)<0) fromDb[sub].push(sec);
+          seenSections[sub+"|"+sec]=1;
         }
       });
       Object.keys(fromDb).forEach(function(sub){ SYSTEMS[sub]=fromDb[sub]; });
+      BANK_SYSTEMS=Object.keys(seenSections).length;
     }
     refreshBankStats();
     bankStatus="ready";
@@ -1339,7 +1399,7 @@ function renderChrome(){
   document.getElementById("footer").innerHTML=
     '<b style="color:var(--ink)">MediAce — Ace every block</b> <span class="muted">· v'+APP_VERSION+'</span><br>'+
     'MCQ practice for UHS MBBS students, organised by year, block and subject.'+
-    (bankStatus==="ready"?' '+qCount(BANK_TOTAL)+' · '+plural(BANK_SUBJECTS,"subject")+'.':'')+'<br>'+
+    (bankStatus==="ready"?' '+qCount(BANK_TOTAL)+' · '+plural(BANK_SUBJECTS,"subject")+' · '+BANK_SYSTEMS+' systems &amp; sections.':'')+'<br>'+
     '<button class="footlink" data-act="go" data-view="about">About</button> · '+
     '<button class="footlink" data-act="go" data-view="terms">Terms</button> · '+
     '<button class="footlink" data-act="go" data-view="privacy">Privacy</button> · '+
@@ -1495,7 +1555,7 @@ function tilesHtml(){
   var unavailable=bankStatus==="error";
   var bankLabel=loading?"Loading…":unavailable?"Unavailable":null;
   var tiles=[
-    ["system","layers","#0b7f8c","System MCQs","Anatomy by region, physio by system",bankLabel||plural(bankSubjectCount(),"subject")],
+    ["system","layers","#0b7f8c","System MCQs","Anatomy by region, physio by system",bankLabel||(plural(bankSubjectCount(),"subject")+" · "+BANK_SYSTEMS+" systems")],
     ["subject","book","#1673c9","Subject MCQs","Pick your year, block, then subject",bankLabel||qCount(BANK_TOTAL)],
     ["past","note","#6d4fc2","Past Papers","UHS papers, subject by subject",bankLabel||qCount(tagCount("Past Paper"))],
     ["repeated","flip","#c2417a","Repeated MCQs","The ones UHS keeps asking",bankLabel||(repeatedN+" tagged")],
@@ -1649,6 +1709,7 @@ function vHome(){
       '<div><b>5</b><span>MBBS years covered</span></div>'+
       '<div><b>'+BANK_BLOCKS+'</b><span>UHS blocks</span></div>'+
       '<div><b>'+(bankStatus==="ready"?BANK_SUBJECTS:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:44px;height:28px" aria-label="Loading"></span>')+'</b><span>Subjects</span></div>'+
+      '<div><b>'+(bankStatus==="ready"?BANK_SYSTEMS:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:44px;height:28px" aria-label="Loading"></span>')+'</b><span>Systems &amp; sections</span></div>'+
       '<div><b>'+FREE_LIMIT+' free</b><span>MCQs per subject, free</span></div>'+
     '</div></section>';
 
@@ -2400,11 +2461,13 @@ function vAbout(){
   '<p>MediAce is MCQ practice built around how UHS actually examines MBBS students: by <b>year, block and subject</b>, with past-paper questions marked as Past Paper, Repeated, Important and Most Important.</p>'+
   '<p>It started with a simple frustration — students revising from scattered PDFs and screenshots the week before a block exam, with no record of what they kept getting wrong. MediAce keeps that record for you: every MCQ you miss goes to your Review list, and your accuracy is tracked subject by subject, so revision time goes where marks are being lost.</p>'+
   '<p>The bank is compiled and checked in Lahore and grows block by block. When students flag a wrong key, we check it against the textbook and correct it — that feedback loop is a feature, not a formality.</p>'+
-  '<p><b>Version '+APP_VERSION+'</b> · Questions: '+(bankStatus==="ready"?plural(BANK_TOTAL,"MCQ")+" · "+plural(BANK_SUBJECTS,"subject"):"loading")+'<br>'+
+  '<p><b>Version '+APP_VERSION+'</b> · Questions: '+(bankStatus==="ready"?plural(BANK_TOTAL,"MCQ")+" · "+plural(BANK_SUBJECTS,"subject")+" · "+BANK_SYSTEMS+" systems &amp; sections":"loading")+'<br>'+
   'Support: <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> — payment and activation questions are answered from the same inbox.</p>'+
   '</section>'+
   '<div class="sectiontitle"><h2>What’s new</h2></div><section class="card pad">'+
     '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">19 Dec 2026</div></div>'+
+    '<p>Subjects counted properly: the home page now counts only the real medical subjects — Anatomy, Physiology, Biochemistry, Community Medicine, Medicine, Surgery and the rest — and shows their systems &amp; sections (Upper Limb, Cardiology, Histology and so on) as a separate count. System-wise study groups every section under its own subject.</p></div>'+
+    '<div class="relrow"><div class="ver"><b>1.6.2</b><div class="muted tiny">19 Dec 2026</div></div>'+
     '<p>Easier to find, easier to share: MediAce now shows up properly when students search for UHS MBBS MCQs block wise, links preview cleanly on WhatsApp, and you can send MediAce to your class group from Home or straight after a mock — your score included, if you want the challenge.</p></div>'+
     '<div class="relrow"><div class="ver"><b>1.6.1</b><div class="muted tiny">19 Dec 2026</div></div>'+
     '<p>Launch offer: the first 50 students get 1 month FREE full access. Create your account, then email '+SUPPORT_EMAIL+' with your registered email to claim free activation. After the free month, Rs 800/month, no auto-renewal.</p></div>'+
@@ -2537,13 +2600,18 @@ function bankStatsSection(){
       (bankStatus==="loading"?"Loading bank statistics…":"Bank statistics unavailable — "+esc(bankError))+'</p></section>';
   }
   var byTag=countBy(function(q){return q.tag||"Normal";});
-  var bySubject=countBy(function(q){return q.module_name;});
+  /* Canonical subjects only: systems/sections/module variants stored in
+     module_name group under their subject, exactly as students see them.
+     An unmapped module_name still shows here under its own name so it
+     can be spotted and added to SUBJECT_ALIASES. */
+  var bySubject=countBy(function(q){return canonSubject(q.module_name);});
   var subjects=Object.keys(bySubject).sort(function(a,b){return bySubject[a]-bySubject[b]||a.localeCompare(b);});
   var maxSub=subjects.length?bySubject[subjects[subjects.length-1]]:1;
   var blocksWith=(COUNTS||META).reduce(function(acc,q){acc[q.year_name+"|"+q.block_name]=1;return acc;},{});
-  html+='<div class="statboxes" style="margin-bottom:14px">'+
+  html+='<div class="statboxes" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">'+
     '<div class="statbox card"><b>'+BANK_TOTAL+'</b><span>Total questions</span></div>'+
-    '<div class="statbox card"><b>'+BANK_SUBJECTS+'</b><span>Subjects listed</span></div>'+
+    '<div class="statbox card"><b>'+BANK_SUBJECTS+'</b><span>Subjects</span></div>'+
+    '<div class="statbox card"><b>'+BANK_SYSTEMS+'</b><span>Systems &amp; sections</span></div>'+
     '<div class="statbox card"><b>'+Object.keys(blocksWith).length+' / '+BANK_BLOCKS+'</b><span>Blocks with questions</span></div></div>';
   html+='<div class="gapgrid"><section class="card pad"><h3 style="margin:0 0 4px">By year &amp; block</h3>'+
     '<p class="muted small" style="margin:0">Red blocks are empty — fill these first. Amber blocks are thin (under 20).</p>';
@@ -2571,7 +2639,7 @@ function bankStatsSection(){
     return !q.section || systemsFor(q.module_name).indexOf(q.section)<0;
   });
   var unBySubject={};
-  unclassified.forEach(function(q){ unBySubject[q.module_name]=(unBySubject[q.module_name]||0)+1; });
+  unclassified.forEach(function(q){ var cs=canonSubject(q.module_name); unBySubject[cs]=(unBySubject[cs]||0)+1; });
   html+='<section class="card pad" style="margin-top:14px"><h3 style="margin:0 0 4px">System classification</h3>'+
     '<p class="muted small" style="margin:0 0 10px">System-wise MCQs only show a question under a system when its <b>section</b> tag matches that system exactly. '+
     (unclassified.length
