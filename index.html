@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="MediAce — Ace every block. UHS MBBS MCQs by year, block and subject: past papers, timed mocks, and a review list of everything you got wrong. Rs 800/month, first 5 MCQs per subject free.">
+<meta name="description" content="MediAce — Ace every block. UHS MBBS MCQs by year, block and subject: past papers, timed mocks, and a review list of everything you got wrong. Launch offer: first 50 students get 1 month FREE full access, then Rs 800/month. First 5 MCQs per subject free.">
 <meta name="theme-color" content="#06384a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -422,6 +422,18 @@ textarea.csvpaste{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12
 .copyrow{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:12px 0 2px}
 .accountfirst{display:flex;gap:13px;align-items:flex-start;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 32%,transparent);border-radius:15px;padding:15px;margin-top:17px;line-height:1.55}
 .accountfirst svg{flex:none;color:var(--amber);margin-top:2px}
+.launchoffer{display:flex;gap:11px;align-items:flex-start;border-radius:16px;padding:15px 16px;line-height:1.6;font-size:14.5px;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 38%,transparent);color:var(--ink)}
+.launchoffer svg{flex:none;color:var(--amber);margin-top:2px}
+.launchoffer p{margin:0}
+.launchoffer a{font-weight:800;word-break:break-all}
+.launchoffer.on-dark{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff;position:relative;z-index:1}
+.launchoffer.on-dark svg{color:#fcd34d}
+.launchoffer.on-dark a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.launchoffer.in-hero{margin-top:18px;max-width:660px}
+.launchoffer.in-pricing{margin-top:17px}
+.launchoffer.in-paywall{margin-top:17px}
+.launchoffer.in-profile{margin-top:14px;width:100%}
+@media(max-width:560px){.hero{padding:22px 18px 20px}.hero h1{margin:10px 0 8px}.hero p{margin-bottom:14px;line-height:1.55}.hero .cta{flex-wrap:nowrap}.hero .cta .btn{padding:11px 13px;font-size:14px}.launchoffer.in-hero{margin-top:14px;padding:13px 14px;font-size:14px;line-height:1.55}}
 .comingsoon{margin-top:12px;border:1.5px dashed var(--line);border-radius:16px;background:var(--surface);padding:2px 16px}
 .comingsoon summary{cursor:pointer;font-weight:800;color:var(--muted);padding:14px 0;min-height:48px}
 .comingsoon p{margin:0 0 15px;color:var(--muted);line-height:1.65;font-size:14px}
@@ -499,7 +511,7 @@ var SUPPORT_EMAIL = "mediace.support@gmail.com";
    status: unknown|checking|yes|no|unavailable */
 var adminAccess = {status:"unknown", error:""};
 var PRICE = "Rs 800";
-var APP_VERSION = "1.6.0";
+var APP_VERSION = "1.6.1";
 var SUPABASE_URL = "https://vaowcgqjwarvdptkzpai.supabase.co";
 var SUPABASE_KEY = "sb_publishable_DVrxsgvxUSsX22EgWlb47w_d4myfwET";
 var QR_IMAGE = "assets/raast-qr-800.png";
@@ -1531,6 +1543,16 @@ function openReport(qid){
 }
 
 /* ================= HOME ================= */
+/* Launch offer: shown wherever a free-plan student might pay, so the
+   first 50 claim free activation instead of paying first. No spots-
+   remaining count is promised — there is no live counter. */
+function launchOfferHtml(cls){
+  var body="Assalam-o-Alaikum, I would like to claim the MediAce launch offer (first 50 students, 1 month free full access). My registered email is: "+(S.user?S.user.email:"");
+  return '<div class="launchoffer '+(cls||"")+'">'+icon("zap",20)+
+    '<p><b>Launch offer:</b> first 50 students get <b>1 month FREE full access</b>. '+
+    'Create your account, then email <a href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent("MediAce launch offer — free activation")+'&body='+encodeURIComponent(body)+'">'+SUPPORT_EMAIL+'</a> '+
+    'with your registered email to claim free activation. After the free month, '+PRICE+'/month, no auto-renewal.</p></div>';
+}
 function pricingHtml(){
   if(isSubscribed()){
     return '<div class="sectiontitle"><h2>Your access</h2></div><section class="card pad" style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">'+
@@ -1542,6 +1564,7 @@ function pricingHtml(){
     '<span class="pill" style="background:rgba(255,255,255,.16);color:#fff">'+FREE_LIMIT+' free questions per subject</span>'+
     '<h2 style="margin-top:12px">Less than a photocopied notes set, for a full month.</h2>'+
     '<p>Try '+FREE_LIMIT+' MCQs in every subject first — explanations included. Pay only if it earns its place in your revision.</p>'+
+    launchOfferHtml("on-dark in-pricing")+
     '<ul><li>'+icon("check",17)+' Every MCQ in every subject and block</li>'+
     '<li>'+icon("check",17)+' Past Paper, Repeated and Most Important sets</li>'+
     '<li>'+icon("check",17)+' Longer timed mocks — 20, 30 and 50 MCQs</li>'+
@@ -1561,6 +1584,7 @@ function vHome(){
     '<p>Past-paper MCQs for every UHS block, with an explanation after each answer. Whatever you get wrong is saved for revision — so the week before your paper, you revise your mistakes, not the whole book.</p>'+
     '<div class="cta"><button class="btn btn-white" data-act="go" data-view="study">'+icon("book",18)+' Start studying</button>'+
     '<button class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)" data-act="go" data-view="exam">'+icon("timer",18)+' Sit a mock</button></div>'+
+    (isSubscribed()?"":launchOfferHtml("on-dark in-hero"))+
     '<svg class="ecg" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 l14-18 18 34 12-24 8 8 H420 l14-18 18 34 12-24 8 8 H700 l14-18 18 34 12-24 8 8 H980 l14-18 18 34 12-24 8 8 H1200"/></svg>'+
     '<div class="herostats">'+
       '<div><b>'+(bankStatus==="ready"?BANK_TOTAL:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:58px;height:28px" aria-label="Loading"></span>')+'</b><span>MCQs in the bank</span></div>'+
@@ -2285,8 +2309,9 @@ function vProfile(){
     '<span class="ficon" style="width:52px;height:52px;border-radius:16px;background:'+(isSubscribed()?"var(--green-bg);color:var(--green)":"var(--amber-bg);color:var(--amber)")+';display:grid;place-items:center">'+icon(isSubscribed()?"award":"zap",26)+'</span>'+
     '<div style="flex:1;min-width:210px"><h3 style="margin:0 0 4px">'+(isAdmin()?"Admin — unlimited access":isSubscribed()?"Premium active":"Free plan")+'</h3>'+
     '<p class="muted small" style="margin:0;line-height:1.6">'+esc(subLabel())+(isSubscribed()?"":". Full access is "+PRICE+"/month by Raast / UBL Pay QR.")+'</p></div>'+
-    (isSubscribed()?"":'<button class="btn btn-primary" data-act="paywall">Upgrade · '+PRICE+'/month</button>')+'</section>';
+    (isSubscribed()?"":'<button class="btn btn-primary" data-act="paywall">Upgrade · '+PRICE+'/month</button>'+launchOfferHtml("in-profile"))+'</section>';
   html+='<div class="sectiontitle"><h2>Questions students ask</h2></div><section class="card pad faq">'+
+    '<details><summary>How do I claim the launch offer — 1 month free for the first 50 students?</summary><p>Launch offer: first 50 students get 1 month FREE full access. Create your account, then email <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> with your registered email to claim free activation — do not pay first. We activate by hand, usually the same day and always within 24 hours. After the free month, full access is Rs 800/month, no auto-renewal: it simply ends unless you pay again.</p></details>'+
     '<details><summary>How do I pay?</summary><p>Tap Upgrade and scan the QR code with Raast, UBL Pay, Easypaisa, JazzCash or your bank app — any app that scans Raast QR codes works. It is labelled “Study with MediAce”, the amount is Rs. 800, and the code is valid until 31 Dec 2027.</p></details>'+
     '<details><summary>I have paid. What now?</summary><p>Email us at '+SUPPORT_EMAIL+' from the address you registered with — a screenshot of the payment helps, but the email address is the important part. We activate accounts by hand, within 24 hours and usually the same day. Sign in again after that and everything is open.</p></details>'+
     '<details><summary>I paid yesterday and it still shows Free</summary><p>First check you are signed in with the same email you sent us — this is the usual cause. Still Free after 24 hours? Email '+SUPPORT_EMAIL+' again with your payment date and we will trace it. You will not lose paid days while we sort it out.</p></details>'+
@@ -2319,7 +2344,9 @@ function vAbout(){
   'Support: <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> — payment and activation questions are answered from the same inbox.</p>'+
   '</section>'+
   '<div class="sectiontitle"><h2>What’s new</h2></div><section class="card pad">'+
-    '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">18 Dec 2026</div></div>'+
+    '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">19 Dec 2026</div></div>'+
+    '<p>Launch offer: the first 50 students get 1 month FREE full access. Create your account, then email '+SUPPORT_EMAIL+' with your registered email to claim free activation. After the free month, Rs 800/month, no auto-renewal.</p></div>'+
+    '<div class="relrow"><div class="ver"><b>1.6.0</b><div class="muted tiny">18 Dec 2026</div></div>'+
     '<p>Cleaner first impression and clearer full access: benefits-first payment page with account-first guidance for guests, copyable payment details, empty systems and programs tucked into “coming soon”, pricing higher for new students, loading skeletons instead of zero counts, an install prompt after your first few MCQs, dd/mm/yyyy exam dates, and subject bars that now show completion.</p></div>'+
     '<div class="relrow"><div class="ver"><b>1.5.1</b><div class="muted tiny">Dec 2026</div></div>'+
     '<p>Small fixes from student testing: one consistent subject count, tidier year cards and counts, and a cleaner mock-exam flow. Repeated MCQs and Last Aid now appear once their sets are marked.</p></div>'+
@@ -2340,6 +2367,7 @@ function vTerms(){
   '<section class="card pad prose">'+
   '<h2>Your account</h2><p>One account per student, with an email address you control. Keep your password to yourself — your progress, Review list and subscription live on your account, and we cannot separate two people sharing one.</p>'+
   '<h2>Free plan and full access</h2><p>The free plan gives you the first '+FREE_LIMIT+' MCQs of every subject and 10-MCQ mocks, for as long as you like. Full access is <b>'+PRICE+' for 30 days</b>, paid by Raast QR. There is no auto-renewal and no card on file: when the month ends, your account returns to the free plan and your progress stays.</p>'+
+  '<p><b>Launch offer:</b> first 50 students get 1 month FREE full access. Create your account, then email <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> with your registered email to claim free activation. After the free month, Rs 800/month, no auto-renewal.</p>'+
   '<h2>Activation</h2><p>After paying, email <a href="mailto:'+SUPPORT_EMAIL+'">'+SUPPORT_EMAIL+'</a> from your registered address. We activate accounts by hand within 24 hours. If activation is delayed on our side, your 30 days start when access actually opens — you do not pay for waiting time.</p>'+
   '<h2>Refunds</h2><p>If we cannot activate your account, or you paid twice by mistake, email us and we will refund or extend your access. Once full access has been used, the month is not refundable — which is why the free MCQs exist: try before you pay.</p>'+
   '<h2>Fair use of the question bank</h2><p>Questions and explanations are for your own study. Please do not copy the bank into PDFs, groups or other apps, scrape it, or resell access. Students sharing screenshots of a few MCQs to discuss with friends is normal student life; republishing the bank is not.</p>'+
@@ -2915,6 +2943,7 @@ function openPaywall(reason,kind){
       return '<li>'+icon("check",17)+'<span>'+esc(b)+'</span></li>';
     }).join("")+'</ul>'+
     (profileNotice?'<div class="formerror" style="margin-top:15px">'+esc(profileNotice)+'</div>':"")+
+    launchOfferHtml("in-paywall")+
     '<div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:20px 0 4px"><span class="pricebig" style="color:var(--teal)">'+PRICE+'</span><span class="muted" style="font-weight:800">/ month · about Rs 27/day</span></div>'+
     '<p class="muted small" style="margin:0;line-height:1.6">One month of everything. Try the free MCQs first — pay only when MediAce earns its place in your revision.</p>'+
     (guest
