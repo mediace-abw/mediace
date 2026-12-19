@@ -1,7 +1,7 @@
 # MediAce — Ace every block
 
 **Live app:** https://mediace-abw.github.io/mediace/  
-**Version:** 1.6.3 (19 Dec 2026)  
+**Version:** 1.6.4 (19 Dec 2026)  
 **Support:** mediace.support@gmail.com
 
 MCQ practice for UHS MBBS students, organised the way UHS examines:
@@ -50,7 +50,7 @@ The MediAce icon then sits on the home screen and opens full-screen.
 Upload `index.html`, `sw.js`, `README.md`, `.nojekyll`, and the whole
 `assets/` folder to the root of the **mediace-abw/mediace** repository.
 GitHub Pages should deploy from `main` / root. The service worker cache
-version is `mediace-shell-v10`, so installed students pick up v1.6.3
+version is `mediace-shell-v11`, so installed students pick up v1.6.4
 automatically.
 
 © 2026 MediAce. All rights reserved.

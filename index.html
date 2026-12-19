@@ -187,14 +187,17 @@ label.field{display:block;font-weight:800;font-size:13.5px;margin:0 0 7px}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .hero .kicker{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
   padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.02em;position:relative;z-index:1}
-.ecg{position:absolute;left:0;right:0;bottom:64px;width:100%;height:64px;opacity:.5;pointer-events:none}
-.ecg path{fill:none;stroke:#5eead4;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecgdraw 5s linear infinite}
-@keyframes ecgdraw{0%{stroke-dashoffset:1400}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1400}}
+.ecg{display:block;width:100%;height:46px;margin:18px 0 -10px;pointer-events:none;position:relative;z-index:1}
+.ecg path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ecg .ecg-base{stroke:rgba(94,234,212,.3);stroke-width:2}
+.ecg .ecg-pulse{stroke:#5eead4;stroke-width:2.6;stroke-dasharray:150 1250;stroke-dashoffset:0;
+  filter:drop-shadow(0 0 5px rgba(94,234,212,.8));animation:ecgpulse 4.8s linear infinite;will-change:stroke-dashoffset}
+@keyframes ecgpulse{to{stroke-dashoffset:-1400}}
 .herostats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:26px;position:relative;z-index:1}
 .herostats div{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:13px 12px;backdrop-filter:blur(6px)}
 .herostats b{display:block;font-family:"Sora",sans-serif;font-size:clamp(19px,3.4vw,27px)}
 .herostats span{font-size:11.5px;font-weight:700;color:#bfe6ec;line-height:1.35;display:block;margin-top:2px}
-@media(max-width:560px){.herostats{grid-template-columns:repeat(2,1fr)}.ecg{display:none}}
+@media(max-width:560px){.herostats{grid-template-columns:repeat(2,1fr)}.ecg{height:36px;margin:14px 0 -8px}}
 .yeargrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .yearcard{display:flex;flex-direction:column;text-align:left;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);width:100%;transition:transform .15s,border-color .15s}
 .yearcard:hover{transform:translateY(-2px);border-color:var(--teal)}
@@ -374,7 +377,8 @@ label.field{display:block;font-weight:800;font-size:13.5px;margin:0 0 7px}
 @media(min-width:960px){.toast{bottom:30px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .ecg path{animation:none;stroke-dashoffset:0}
+  .ecg .ecg-pulse{display:none}
+  .ecg .ecg-base{stroke:rgba(94,234,212,.55)}
 }
 .dashgrid{display:grid;gap:12px;margin-top:16px}
 @media(min-width:820px){.dashgrid{grid-template-columns:1.35fr 1fr}}
@@ -544,7 +548,7 @@ var SUPPORT_EMAIL = "mediace.support@gmail.com";
    status: unknown|checking|yes|no|unavailable */
 var adminAccess = {status:"unknown", error:""};
 var PRICE = "Rs 800";
-var APP_VERSION = "1.6.3";
+var APP_VERSION = "1.6.4";
 var SUPABASE_URL = "https://vaowcgqjwarvdptkzpai.supabase.co";
 var SUPABASE_KEY = "sb_publishable_DVrxsgvxUSsX22EgWlb47w_d4myfwET";
 var QR_IMAGE = "assets/raast-qr-800.png";
@@ -1703,7 +1707,9 @@ function vHome(){
     '<div class="cta"><button class="btn btn-white" data-act="go" data-view="study">'+icon("book",18)+' Start studying</button>'+
     '<button class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)" data-act="go" data-view="exam">'+icon("timer",18)+' Sit a mock</button></div>'+
     (isSubscribed()?"":launchOfferHtml("on-dark in-hero"))+
-    '<svg class="ecg" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 l14-18 18 34 12-24 8 8 H420 l14-18 18 34 12-24 8 8 H700 l14-18 18 34 12-24 8 8 H980 l14-18 18 34 12-24 8 8 H1200"/></svg>'+
+    '<svg class="ecg" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">'+
+    '<path class="ecg-base" pathLength="1400" d="M0 34 H180 l14-18 18 34 12-24 8 8 H420 l14-18 18 34 12-24 8 8 H700 l14-18 18 34 12-24 8 8 H980 l14-18 18 34 12-24 8 8 H1200"/>'+
+    '<path class="ecg-pulse" pathLength="1400" d="M0 34 H180 l14-18 18 34 12-24 8 8 H420 l14-18 18 34 12-24 8 8 H700 l14-18 18 34 12-24 8 8 H980 l14-18 18 34 12-24 8 8 H1200"/></svg>'+
     '<div class="herostats">'+
       '<div><b>'+(bankStatus==="ready"?BANK_TOTAL:bankStatus==="error"?"—":'<span class="skel" style="display:block;width:58px;height:28px" aria-label="Loading"></span>')+'</b><span>MCQs in the bank</span></div>'+
       '<div><b>5</b><span>MBBS years covered</span></div>'+
@@ -2466,6 +2472,8 @@ function vAbout(){
   '</section>'+
   '<div class="sectiontitle"><h2>What’s new</h2></div><section class="card pad">'+
     '<div class="relrow"><div class="ver"><b>'+APP_VERSION+'</b><div class="muted tiny">19 Dec 2026</div></div>'+
+    '<p>The heartbeat is back: the ECG line on the home page moves again — a pulse travelling across the hero, on phone and desktop alike.</p></div>'+
+    '<div class="relrow"><div class="ver"><b>1.6.3</b><div class="muted tiny">19 Dec 2026</div></div>'+
     '<p>Subjects counted properly: the home page now counts only the real medical subjects — Anatomy, Physiology, Biochemistry, Community Medicine, Medicine, Surgery and the rest — and shows their systems &amp; sections (Upper Limb, Cardiology, Histology and so on) as a separate count. System-wise study groups every section under its own subject.</p></div>'+
     '<div class="relrow"><div class="ver"><b>1.6.2</b><div class="muted tiny">19 Dec 2026</div></div>'+
     '<p>Easier to find, easier to share: MediAce now shows up properly when students search for UHS MBBS MCQs block wise, links preview cleanly on WhatsApp, and you can send MediAce to your class group from Home or straight after a mock — your score included, if you want the challenge.</p></div>'+

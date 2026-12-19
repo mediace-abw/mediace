@@ -7,7 +7,7 @@
    are NEVER cached. */
 "use strict";
 
-var CACHE = "mediace-shell-v10";
+var CACHE = "mediace-shell-v11";
 var BASE = self.registration.scope; /* e.g. https://user.github.io/mediace/ */
 var SHELL = [
   BASE,
